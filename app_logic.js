@@ -12961,9 +12961,18 @@ function verifyDistribution(units, dist, pins) {
   function lyricWordKey(s) {
     return String(s || "").normalize("NFC").toLowerCase().replace(/[ou][àáảãạèéẻẽẹỳýỷỹỵ]/g, function (m) { return LYRIC_TONE_MOVE[m] || m; }).replace(/\s+/g, " ").trim();
   }
-  function lyricWordMeaning(w) {
-    var m = w && (w.kr || w.meanings);
-    var v = typeof m === "string" ? m : (m && typeof m === "object" ? m.ko : "");
+  function lyricWordMeaning(w, lang) {
+    var targetLang = lang || (typeof currentLang !== "undefined" ? currentLang : "ko") || "ko";
+    var m = w && (w.kr || w.meanings || w.meaning);
+    var v = "";
+    if (typeof m === "string") {
+      v = targetLang === "ko" ? m : "";
+    } else if (m && typeof m === "object") {
+      v = m[targetLang] || "";
+      if (!v && targetLang !== "ko") {
+        v = m.en || m.ko || "";
+      }
+    }
     v = String(v || "").split(/[;；]/)[0].replace(/\s+/g, " ").trim();
     return v.length > 40 ? v.slice(0, 39) + "…" : v;
   }
@@ -13050,12 +13059,14 @@ function verifyDistribution(units, dist, pins) {
     }
     return out.some(function (p) { return !p; }) ? "" : out.join(" ");
   }
-  // Internal Vietnamese Terminology Dictionary (내부 베트남어 용어 사전)
-  function vietWordDictionary() {
-    if (lyricWordDict) return lyricWordDict;
-    var d = { meaning: {}, pron: {} };
+  // Internal Vietnamese Terminology Dictionary (내부 베트남어 용어 사전 - 12개 언어 지원)
+  var lyricWordDictByLang = {};
+  function vietWordDictionary(lang) {
+    var curL = lang || (typeof currentLang !== "undefined" ? currentLang : "ko") || "ko";
+    if (lyricWordDictByLang[curL]) return lyricWordDictByLang[curL];
+    var d = { meaning: {}, pron: {}, lang: curL };
     (typeof UNIFIED_WORDS !== "undefined" && UNIFIED_WORDS || []).forEach(function (w) {
-      var mean = lyricWordMeaning(w);
+      var mean = lyricWordMeaning(w, curL);
       String(w.vi || "").replace(/\([^)]*\)/g, "").split(/[,/]/).forEach(function (v) {
         var k = lyricWordKey(v);
         if (k && k.split(" ").length <= 3 && mean && !d.meaning[k]) d.meaning[k] = mean;
@@ -13064,36 +13075,55 @@ function verifyDistribution(units, dist, pins) {
     (typeof HANOI_EXAMPLES !== "undefined" && HANOI_EXAMPLES || []).forEach(function (r) {
       var k = lyricWordKey(r[0]);
       // Pronunciation is generated from the selected chart; the example table stays as supplied.
-      d.pron[k] = lyricKoreanWord(r[0]);
-      if (!d.meaning[k]) d.meaning[k] = String(r[2]).replace(/\(.*$/, "").trim();
+      if (curL === "ko") {
+        d.pron[k] = lyricKoreanWord(r[0]);
+        if (!d.meaning[k]) d.meaning[k] = String(r[2]).replace(/\(.*$/, "").trim();
+      } else if (typeof viIpaWord === "function" && typeof IPA_INITIALS !== "undefined") {
+        d.pron[k] = viIpaWord(r[0], typeof koreanNotationRegion !== "undefined" ? koreanNotationRegion : "hanoi");
+      }
     });
     // Offline Naver dictionary supplement: fill gaps only. Existing vocabulary and
     // the user's song-context meanings retain priority over dictionary senses.
-    var supplement = typeof LYRIC_MEANINGS_KO !== "undefined" && LYRIC_MEANINGS_KO || {};
-    Object.keys(supplement).forEach(function (word) {
+    if (curL === "ko") {
+      var supplement = typeof LYRIC_MEANINGS_KO !== "undefined" && LYRIC_MEANINGS_KO || {};
+      Object.keys(supplement).forEach(function (word) {
+        var k = lyricWordKey(word);
+        if (!d.meaning[k]) d.meaning[k] = supplement[word];
+      });
+    }
+    // Multilingual Terminology Dictionary (12 standard languages: vi, cs, zh_cn, zh, en, fr, de, hu, id, ja, ko, pl)
+    var multiDict = typeof VIET_MULTILINGUAL_DICT !== "undefined" && VIET_MULTILINGUAL_DICT || {};
+    Object.keys(multiDict).forEach(function (word) {
       var k = lyricWordKey(word);
-      if (!d.meaning[k]) d.meaning[k] = supplement[word];
+      var entry = multiDict[word];
+      var mean = entry && (entry[curL] || (curL !== "ko" ? (entry.en || entry.ko) : entry.ko));
+      if (mean && (!d.meaning[k] || k.indexOf(" ") > 0)) d.meaning[k] = mean;
     });
-    // Internal Vietnamese Terminology Dictionary supplement
+    // Internal Vietnamese Terminology Dictionary supplement (fallback if multiDict missing)
     var termDict = typeof VIET_TERMINOLOGY_DICT !== "undefined" && VIET_TERMINOLOGY_DICT || {};
     Object.keys(termDict).forEach(function (word) {
       var k = lyricWordKey(word);
-      if (!d.meaning[k] || k.indexOf(" ") > 0) d.meaning[k] = termDict[word];
+      if (curL === "ko" && (!d.meaning[k] || k.indexOf(" ") > 0)) d.meaning[k] = termDict[word];
     });
     // The approved word list (lyric_meanings_approved_ko.json) replaces the dictionary supplement; the meanings the user entered by hand come after it.
-    var approved = typeof LYRIC_MEANINGS_APPROVED_KO !== "undefined" && LYRIC_MEANINGS_APPROVED_KO || {};
-    Object.keys(approved).forEach(function (word) { d.meaning[lyricWordKey(word)] = approved[word]; });
-    Object.keys(LYRIC_WORD_KO_MEANINGS).forEach(function (word) { d.meaning[lyricWordKey(word)] = LYRIC_WORD_KO_MEANINGS[word]; });
-    if (koreanNotationRegion !== "saigon") Object.keys(LYRIC_WORD_KO_PRON).forEach(function (word) { d.pron[lyricWordKey(word)] = LYRIC_WORD_KO_PRON[word]; });
-    ["lúc", "khuynh hướng", "gì"].forEach(function (word) { d.pron[lyricWordKey(word)] = LYRIC_WORD_KO_PRON[word]; });
-    // Meanings the user entered for [노래] lyric words (LYRIC_WORD_MEANINGS) come last: they win over the supplement and the older curated list.
-    Object.keys(LYRIC_WORD_MEANINGS).forEach(function (k) { d.meaning[lyricWordKey(k)] = LYRIC_WORD_MEANINGS[k]; });
-    // Verbs and adjectives whose meaning was written as a noun (cầu nguyện 기도 -> 기도하다): the predicate form comes last and wins over every list above.
-    var predicate = typeof LYRIC_MEANINGS_PREDICATE_KO !== "undefined" && LYRIC_MEANINGS_PREDICATE_KO || {};
-    Object.keys(predicate).forEach(function (word) { d.meaning[lyricWordKey(word)] = predicate[word]; });
-    // Explicit terminology definition
-    d.meaning["ra"] = "밖으로";
-    lyricWordDict = d;
+    if (curL === "ko") {
+      var approved = typeof LYRIC_MEANINGS_APPROVED_KO !== "undefined" && LYRIC_MEANINGS_APPROVED_KO || {};
+      Object.keys(approved).forEach(function (word) { d.meaning[lyricWordKey(word)] = approved[word]; });
+      Object.keys(LYRIC_WORD_KO_MEANINGS).forEach(function (word) { d.meaning[lyricWordKey(word)] = LYRIC_WORD_KO_MEANINGS[word]; });
+      if (typeof koreanNotationRegion !== "undefined" && koreanNotationRegion !== "saigon") Object.keys(LYRIC_WORD_KO_PRON).forEach(function (word) { d.pron[lyricWordKey(word)] = LYRIC_WORD_KO_PRON[word]; });
+      ["lúc", "khuynh hướng", "gì"].forEach(function (word) { d.pron[lyricWordKey(word)] = LYRIC_WORD_KO_PRON[word]; });
+      // Meanings the user entered for [노래] lyric words (LYRIC_WORD_MEANINGS) come last: they win over the supplement and the older curated list.
+      if (typeof LYRIC_WORD_MEANINGS !== "undefined") {
+        Object.keys(LYRIC_WORD_MEANINGS).forEach(function (k) { d.meaning[lyricWordKey(k)] = LYRIC_WORD_MEANINGS[k]; });
+      }
+      // Verbs and adjectives whose meaning was written as a noun (cầu nguyện 기도 -> 기도하다): the predicate form comes last and wins over every list above.
+      var predicate = typeof LYRIC_MEANINGS_PREDICATE_KO !== "undefined" && LYRIC_MEANINGS_PREDICATE_KO || {};
+      Object.keys(predicate).forEach(function (word) { d.meaning[lyricWordKey(word)] = predicate[word]; });
+      // Explicit terminology definition
+      d.meaning["ra"] = "밖으로";
+    }
+    lyricWordDictByLang[curL] = d;
+    if (curL === "ko") lyricWordDict = d;
     return d;
   }
   var lyricWordDictionary = vietWordDictionary;
@@ -13128,8 +13158,11 @@ function verifyDistribution(units, dist, pins) {
   }
   function lyricWordClose() { if (lyricWordPop) { lyricWordPop.remove(); lyricWordPop = null; } }
   function lyricWordShow(word) {
-    var dict = vietWordDictionary(), key = lyricWordKey(word.text);
-    var pron = koreanNotationRegion === "none" ? "" : koreanNotationIpa ? viIpaWord(word.text, koreanNotationRegion) : dict.pron[key] || lyricKoreanWord(word.text);
+    var curL = typeof currentLang !== "undefined" ? currentLang : "ko";
+    var dict = vietWordDictionary(curL), key = lyricWordKey(word.text);
+    var pron = (typeof koreanNotationRegion !== "undefined" && koreanNotationRegion === "none") ? "" :
+      (curL === "ko" && !(typeof koreanNotationIpa !== "undefined" && koreanNotationIpa)) ? (dict.pron[key] || lyricKoreanWord(word.text)) :
+      (typeof viIpaWord === "function" && typeof IPA_INITIALS !== "undefined" ? viIpaWord(word.text, (typeof koreanNotationRegion !== "undefined" ? koreanNotationRegion : "hanoi") || "hanoi") : dict.pron[key] || "");
     var mean = dict.meaning[key] || "";
     if (!pron && !mean) return;
     lyricWordClose();
@@ -13275,7 +13308,6 @@ function verifyDistribution(units, dist, pins) {
       }
       return;
     }
-    if (currentLang !== "ko" && !e.target.closest(".scripture-vi, .verse-vi, .assembly-item-main, .assembly-q-main, .assembly-part-text, .assembly-theme-title, .assembly-item-sub.vn, .assembly-q-sub.vn")) return;
     if (e.target.closest("button, a, input, select, textarea, .speak-btn, .phrase-star, .phrase-del, .curr-link-btn, .jw-link, .dict-link, .reading-btn, .lff-part-head, .group-head, .subtab-btn, .tab-btn, .nav-item, .pill-btn, .btn, .icon-btn")) return;
     if (e.target.closest(".talk-kr, .reader-tr, .card-translation, .rhyme-word-ex-mean, .rw-gloss, .song-target-row, .lyric-target, .lyric-target-row, .pdf-sent-num, .target-lang, .target-translation, .tr-text, .tr-row, .box-target")) return;
     if (window.getSelection && String(window.getSelection()).length) return;
@@ -13316,8 +13348,8 @@ function verifyDistribution(units, dist, pins) {
   window.__vietDictionary = vietWordDictionary;
   window.vietWordDictionary = vietWordDictionary;
   window.lyricWordDictionary = vietWordDictionary;
-  window.getVietMeaning = function (word) {
-    var dict = vietWordDictionary();
+  window.getVietMeaning = function (word, lang) {
+    var dict = vietWordDictionary(lang || (typeof currentLang !== "undefined" ? currentLang : "ko"));
     return (dict && dict.meaning && dict.meaning[lyricWordKey(word)]) || "";
   };
   window.lyricWordAt = lyricWordAt;

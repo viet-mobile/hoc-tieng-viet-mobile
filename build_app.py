@@ -827,6 +827,16 @@ def build_data_js(site):
     with open(os.path.join(os.path.dirname(__file__), "vietnamese_terminology_dict.json"), encoding="utf-8") as fh:
         term_dict = json.load(fh)
     parts.append(emit("VIET_TERMINOLOGY_DICT", {r["vi"]: r["ko"] for r in term_dict["entries"]}))
+    multi_dict_file = os.path.join(os.path.dirname(__file__), "multilingual_terminology_dict.json")
+    if os.path.exists(multi_dict_file):
+        with open(multi_dict_file, encoding="utf-8") as fh:
+            multi_dict = json.load(fh)
+        # 12-language standard ordering: A: vi, B: cs, C: zh_cn, D: zh, E: en, F: fr, G: de, H: hu, I: id, J: ja, K: ko, L: pl
+        ORDERED_LANGS = ("vi", "cs", "zh_cn", "zh", "en", "fr", "de", "hu", "id", "ja", "ko", "pl")
+        mdict_emitted = {}
+        for r in multi_dict["entries"]:
+            mdict_emitted[r["vi"]] = {l: r[l] for l in ORDERED_LANGS if r.get(l)}
+        parts.append(emit("VIET_MULTILINGUAL_DICT", mdict_emitted))
     parts.append(emit("NS_DIFFS", NORTH_SOUTH_DIFFS))
     parts.append(emit("NS_NOTE", NORTH_SOUTH_NOTE))
     parts.append(emit("NS_EXTRA_NOTES", NORTH_SOUTH_EXTRA_NOTES))
