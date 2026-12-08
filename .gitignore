@@ -70,3 +70,7 @@ songs_data.json
 jw_kingdom_songs_1_164.json
 jw_kingdom_song_164_ja.json
 
+
+# third-party Vietnamese word lists used by scripts/glossary_candidates.py (see its docstring for the download URLs)
+scripts/data/Viet74K.txt
+scripts/data/words_undertheseanlp.txt
