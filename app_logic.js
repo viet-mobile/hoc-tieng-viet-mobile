@@ -8923,18 +8923,20 @@ function verifyDistribution(units, dist, pins) {
         var assignedStudent = getMwbAssignment(studentKey) || item.assignee || '';
         var assignedAssistant = getMwbAssignment(assistantKey) || item.assistant || '';
         var isTalkMinistry = (titleVi && titleVi.indexOf('Bài giảng') >= 0) || (titleKo && titleKo.indexOf('연설') >= 0);
+        var isDiscussMinistry = (titleVi && titleVi.indexOf('Anh chị sẽ nói gì') >= 0) || (titleKo && titleKo.indexOf('뭐라고 말할 것입니까') >= 0);
+        var isSingleBrother = isTalkMinistry || isDiscussMinistry;
 
         itemHtml += '<div class="mwb-student-slot" data-mwb-slot="' + meta.startDate + '-' + num + '">';
         itemHtml += '<div class="mwb-slot-header">';
-        itemHtml += '<span class="mwb-slot-tag">' + (isTalkMinistry ? '🎤 Bài giảng (학생 연설)' : '👤 Phân công học viên (학생 과제 배정)') + '</span>';
+        itemHtml += '<span class="mwb-slot-tag">' + (isDiscussMinistry ? '💬 Anh điều khiển (사회자)' : (isTalkMinistry ? '🎤 Bài giảng (학생 연설)' : '👤 Phân công học viên (학생 과제 배정)')) + '</span>';
         itemHtml += '</div>';
         itemHtml += '<div class="mwb-slot-fields">';
-        itemHtml += '<span class="mwb-slot-field-label">' + (isTalkMinistry ? '연설자 (Học viên):' : 'Học viên (배정 학생):') + '</span> ';
-        itemHtml += '<span class="mwb-slot-field-val' + (assignedStudent ? ' assigned' : ' empty') + '" data-mwb-slot-key="' + studentKey + '" data-slot-type="student" role="button" tabindex="0" title="' + (currentLang === "vi" ? "Nhấp để phân công học viên" : "클릭하여 학생 배정/수정") + '">';
-        itemHtml += assignedStudent ? escapeHtml(assignedStudent) : ('[ ' + (currentLang === "vi" ? "Chưa chỉ định" : "배정 대상자 미정") + ' ]');
+        itemHtml += '<span class="mwb-slot-field-label">' + (isDiscussMinistry ? 'Anh điều khiển (사회자):' : (isTalkMinistry ? '연설자 (Học viên):' : 'Học viên (배정 학생):')) + '</span> ';
+        itemHtml += '<span class="mwb-slot-field-val' + (assignedStudent ? ' assigned' : ' empty') + '" data-mwb-slot-key="' + studentKey + '" data-slot-type="' + (isDiscussMinistry ? 'speaker' : 'student') + '" role="button" tabindex="0" title="' + (isDiscussMinistry ? (currentLang === "vi" ? "Nhấp để phân công anh điều khiển" : "클릭하여 사회자 배정/수정") : (currentLang === "vi" ? "Nhấp để phân công học viên" : "클릭하여 학생 배정/수정")) + '">';
+        itemHtml += assignedStudent ? escapeHtml(assignedStudent) : ('[ ' + (currentLang === "vi" ? "Chưa chỉ định" : (isDiscussMinistry ? "미정" : "배정 대상자 미정")) + ' ]');
         itemHtml += '</span>';
 
-        if (!isTalkMinistry && (item.section === 2 || assignedAssistant || item.assistant)) {
+        if (!isSingleBrother && (item.section === 2 || assignedAssistant || item.assistant)) {
           itemHtml += '<span class="mwb-slot-divider">·</span>';
           itemHtml += '<span class="mwb-slot-field-label">Trợ thủ (보조자):</span> ';
           itemHtml += '<span class="mwb-slot-field-val' + (assignedAssistant ? ' assigned' : ' empty') + '" data-mwb-slot-key="' + assistantKey + '" data-slot-type="assistant" role="button" tabindex="0" title="' + (currentLang === "vi" ? "Nhấp để phân công trợ thủ" : "클릭하여 보조자 배정/수정") + '">';

@@ -115,10 +115,11 @@ def generate_assigned_weeks():
                 title_ko = (it.get('title') or {}).get('ko', '')
                 title_vi = (it.get('title') or {}).get('vi', '')
                 is_talk = '연설' in title_ko or 'Bài giảng' in title_vi
+                is_discuss = '뭐라고 말할 것입니까' in title_ko or 'Anh chị sẽ nói gì' in title_vi
 
-                if is_talk:
-                    brother_cands = [c for c in avail_pool if MEMBER_BY_KO[c]['gender'] == 'M']
-                    assignee = pick_candidate(brother_cands, 'ministry_talk')
+                if is_talk or is_discuss:
+                    brother_cands = [c for c in (GEMS_CANDIDATES if is_discuss else avail_pool) if c in avail_pool and MEMBER_BY_KO[c]['gender'] == 'M']
+                    assignee = pick_candidate(brother_cands, 'ministry_discuss' if is_discuss else 'ministry_talk')
                     it['assignee'] = format_person(assignee)
                     it['assistant'] = None
                 else:
