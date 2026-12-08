@@ -18,16 +18,24 @@ const fixture=fixtureArg?JSON.parse(require('fs').readFileSync(fixtureArg.slice(
   let checked=0;
   for(const lang of ['ko','vi']){
    await E(`window.setLang('${lang}');document.querySelector('[data-tab="curriculum"]').click()`);await sleep(500);
-   const result=await E(`(()=>{const out=[];for(const card of document.querySelectorAll('[data-syl]')){const plan=card.querySelector('.curr-plan');if(!plan||!plan.querySelector('[data-plan-kind]'))continue;out.push({week:Number(card.dataset.syl.replace(/^(wk|s)/,'')),summary:plan.querySelector('summary').textContent,rows:[...plan.querySelectorAll('[data-plan-kind]')].map(row=>({kind:row.dataset.planKind,part:Number(row.dataset.planPart),time:row.querySelector('.curr-plan-t').textContent,text:row.querySelector('.curr-plan-n').textContent})),planRows:[...plan.querySelectorAll('.curr-plan-row')].map(row=>({text:row.querySelector('.curr-plan-n').textContent,sit:row.classList.contains('curr-plan-sit'),isBreak:row.classList.contains('curr-plan-break')})),text:plan.textContent});}return out;})()`);
-   if(result.length!==15)console.log(await E("({errors:"+JSON.stringify(errors)+",plans:document.querySelectorAll('.curr-plan').length,cards:document.querySelectorAll('[data-syl]').length,guide:typeof JEONJU_TEACHING_GUIDE})"));
-   assert.equal(result.length,15,`${lang}: 15 timetable classes`);
+   const result=await E(`(()=>{const out=[];for(const card of document.querySelectorAll('[data-syl]')){const plan=card.querySelector('.curr-plan');if(!plan)continue;const wk=Number(card.dataset.syl.replace(/^(wk|s)/,''));if(!wk)continue;out.push({week:wk,summary:plan.querySelector('summary').textContent,rows:[...plan.querySelectorAll('[data-plan-kind]')].map(row=>({kind:row.dataset.planKind,part:Number(row.dataset.planPart),time:row.querySelector('.curr-plan-t').textContent,text:row.querySelector('.curr-plan-n').textContent})),planRows:[...plan.querySelectorAll('.curr-plan-row')].map(row=>({text:row.querySelector('.curr-plan-n').textContent,sit:row.classList.contains('curr-plan-sit'),isBreak:row.classList.contains('curr-plan-break')})),text:plan.textContent});}return out;})()`);
+   if(result.length!==16)console.log(await E("({errors:"+JSON.stringify(errors)+",plans:document.querySelectorAll('.curr-plan').length,cards:document.querySelectorAll('[data-syl]').length,guide:typeof JEONJU_TEACHING_GUIDE})"));
+   assert.equal(result.length,16,`${lang}: 16 timetable classes`);
    for(const card of result){
     const general=card.rows.filter(r=>r.kind==='course-vocab'),wt=card.rows.filter(r=>r.kind==='watchtower-vocab');
     const plan=GUIDE.units.find(u=>u.unit===card.week).timePlan;let at=0;const exp={'course-vocab':[],'watchtower-vocab':[]};
     for(const p of plan){const f=n=>Number.isInteger(n)?String(n):String(n);if(p[5]&&p[5].kind)exp[p[5].kind].push(f(at)+'–'+f(at+p[1]));at+=p[1];}
     assert.deepEqual(general.map(r=>r.time),exp['course-vocab']);
     assert.deepEqual(wt.map(r=>r.time),exp['watchtower-vocab']);
-    assert.deepEqual(general.map(r=>r.part),[0,1,2,3,4]);
+    if(card.week<=6){
+     assert.deepEqual(general.map(r=>r.part),[0,1,2,3,4]);
+    }else if(card.week<=15){
+     assert.equal(general.length,0,`${lang}: week ${card.week} has no course-vocab blocks`);
+     assert.equal(wt.length,0,`${lang}: week ${card.week} has no watchtower-vocab blocks`);
+     const saRows=card.planRows.filter(r=>/학생 과제 준비 및 연습|Chuẩn bị và tập luyện bài tập học viên/.test(r.text));
+     assert.equal(saRows.length,2,`${lang}: week ${card.week} has two student assignment blocks`);
+     for(const row of saRows)assert(row.sit,`${lang}: seated student assignment: ${row.text}`);
+    }
     if(card.week===16){
      const labels=card.planRows.map(r=>r.text);
      const circuit=labels.findIndex(t=>lang==='ko'?t.includes('순회감독자 격려사'):t.includes('giám thị vòng quanh'));
@@ -47,7 +55,7 @@ const fixture=fixtureArg?JSON.parse(require('fs').readFileSync(fixtureArg.slice(
      assert(has34);
     }
     if(lang==='vi')assert(!/[가-힣]/.test(card.text),`Vietnamese timetable week ${card.week}`);
-    assert(/(A 강사|GV A)/.test(card.summary)&&/(보조자|Trợ giảng)/.test(card.summary),'four-owner totals');checked++;
+    assert(/(A 강사|GV A)/.test(card.summary)&&(card.week<=6?/(보조자|Trợ giảng)/.test(card.summary):/(조별 활동|Hoạt động nhóm|순회감독자|Giám thị vòng quanh)/.test(card.summary)),'owner totals');checked++;
    }
    if(lang==='vi'){
     const blanks=await E("[...document.querySelectorAll('.curr-assign-text')].filter(e=>!e.textContent.trim()).length");

@@ -33,6 +33,7 @@ RHYME_WORDS, EARLY_CLASSES, EARLY_QUOTA = 316, 4, 170   # [어휘] stream starts
 LEADER_PARTS = ()                               # every vocabulary block is read by Mai (Bình) and every Watchtower block by B
 
 EXPERIENCE, REENACT = "학생들 경험담 발표", "학생들 경험담 재연"
+STUDENT_ASSIGN, STUDENT_ASSIGN_MIN, STUDENT_ASSIGN_FROM_UNIT = "학생 과제 준비 및 연습", 15, 7   # from 2026-12-12 (unit 7) on
 ENCOURAGE_CO, ENCOURAGE_A, ENCOURAGE_B, ENCOURAGE_MIN = "순회감독자 격려사", "A 강사 격려사", "B 강사 격려사", 10
 LAST_SERVICE_MIN = 5                            # the last class: opening / closing song and prayer
 REHEARSAL, REHEARSAL_MIN = "파수대 집회 실연", 60      # the last class: one hour, no break
@@ -73,6 +74,8 @@ def owner_of(name, posture, meta=None, unit=0):
         return "A"
     if base == ENCOURAGE_B:
         return "B"
+    if base == STUDENT_ASSIGN:
+        return "group"
     if posture == "move" or base == MINGLE or GROUP_DRILL.search(base):
         return "group"
     if unit >= B_TALK_FROM_UNIT and B_TALK_RULES.search(base):
@@ -92,6 +95,8 @@ def reason_of(name, meta=None):
     if kind in ("course-vocab", "watchtower-vocab"):
         lead = meta["part"] in LEADER_PARTS
         return ("leadvocab" if kind == "course-vocab" else "leadwtvocab") if lead else ("vocab" if kind == "course-vocab" else "wtvocab")
+    if base == STUDENT_ASSIGN:
+        return "studentassign"
     if GROUP_DRILL.search(base):
         return "groupdrill"
     if re.search(r"성조", base):
@@ -150,18 +155,24 @@ def _num(half):
 def rebuild(plan, unit):
     """plan: current timePlan rows (any earlier shape) -> rows in the owner model.
 
-    Every teaching item is ONE row (never cut by a vocabulary block or by the break). The five vocabulary blocks are placed at
-    the item boundaries nearest to their spaced times (about 8, 22, 36 / 70, 84 minutes); the break is exactly at minute 50."""
-    vocab_class = any(len(p) > 5 and p[5].get("kind") == "course-vocab" for p in plan)
-    structural = ("open", "close", "homework", "mingle", "break", "vocab", "slack", "wtvocab")
+    Every teaching item is ONE row (never cut by a vocabulary block or by the break).
+    - Units 1–6: The five vocabulary blocks are placed at the item boundaries nearest to their spaced times
+      (about 8, 22, 36 / 70, 84 minutes); the break is exactly at minute 50.
+    - Units 7–15 (from 2026-12-12 on): Vocabulary blocks are removed; "학생 과제 준비 및 연습" (15 min, sit, group)
+      is placed before the break and again after the break; the break stays exactly at minute 50.
+    - Unit 16: Final Watchtower meeting rehearsal class (no break, no mingle, no homework)."""
+    last_class = (unit == 16)
+    student_assign_class = (STUDENT_ASSIGN_FROM_UNIT <= unit < 16)
+    vocab_class = (not last_class and not student_assign_class)
+    structural = ("open", "close", "homework", "mingle", "break", "vocab", "slack", "wtvocab", "studentassign")
     core, order, slack = {}, [], 0
     for p in plan:
         if p[3] == "slack":
             slack += p[1]
             continue
-        if p[3] in structural or (len(p) > 5 and p[5].get("kind")):
-            continue
         base = p[0].removesuffix(SUFFIX)
+        if base == STUDENT_ASSIGN or p[3] in structural or (len(p) > 5 and p[5].get("kind")):
+            continue
         if base not in core:
             core[base] = [0, p[3], p[4]]
             order.append(base)
@@ -171,20 +182,24 @@ def rebuild(plan, unit):
     def row(name, minutes, reason, posture, meta=None):
         out.append([name, _num(int(round(minutes * 2))), owner_of(name, posture, meta, unit), reason_of(name, meta) or reason, posture] + ([meta] if meta else []))
 
-    if vocab_class:
-        blocks = [(RHYME_BLOCK if has_rhyme(unit, i) else OTHER_BLOCK) for i in range(5)]
-        block_h = [int(2 * (b + WT_BLOCK)) for b in blocks]
-        content = int(2 * (120 - sum(FIXED_MIN.values()) - sum(blocks) - 5 * WT_BLOCK))
-    else:
-        block_h = []
-        content = 0
-    if vocab_class:
+    if vocab_class or student_assign_class:
+        if vocab_class:
+            blocks = [(RHYME_BLOCK if has_rhyme(unit, i) else OTHER_BLOCK) for i in range(5)]
+            block_h = [int(2 * (b + WT_BLOCK)) for b in blocks]
+            content = int(2 * (120 - sum(FIXED_MIN.values()) - sum(blocks) - 5 * WT_BLOCK))
+            pre_fixed_h = sum(block_h[:3])
+        else:
+            blocks = []
+            block_h = []
+            sa_h = int(2 * STUDENT_ASSIGN_MIN)
+            content = int(2 * (120 - sum(FIXED_MIN.values()) - 2 * STUDENT_ASSIGN_MIN))
+            pre_fixed_h = sa_h
         sizes = _apportion([2 * core[n][0] for n in order], content, 2, [_pinned(n) for n in order])   # half minutes, at least 1 min each
         items = [[n, sz, core[n][1], core[n][2], _pinned(n)] for n, sz in zip(order, sizes)]
         group_items = [it for it in items if it[3] == "move"]
         items = [it for it in items if it not in group_items]
         G = sum(it[1] for it in group_items)
-        pre_total = 100 - 8 - sum(block_h[:3])           # half minutes of teaching before the break
+        pre_total = 100 - 8 - pre_fixed_h                # half minutes of teaching before the break
         # whole items before the break: the prefix whose total is nearest to the window, rescaled to fill it exactly
         # (pinned items keep their length; a prefix whose pinned items alone cannot fit the window is skipped)
         post_total_all = content - G - pre_total
@@ -209,39 +224,52 @@ def rebuild(plan, unit):
                 it[1] = sz
         pre, post = items[:k], items[k:]
 
-        def place(seq, ideal, pending, clock):
-            """Items whole; before an item, the pending blocks whose ideal time is nearer to now than to the item's end."""
-            for name, size, reason, posture, _pin in seq:
-                if name == FIRST_ITEM:
+        if vocab_class:
+            def place(seq, ideal, pending, clock):
+                """Items whole; before an item, the pending blocks whose ideal time is nearer to now than to the item's end."""
+                for name, size, reason, posture, _pin in seq:
+                    if name == FIRST_ITEM:
+                        row(name, size / 2, reason, posture)
+                        clock += size
+                        continue
+                    while pending and abs(ideal[pending[0]] - clock) <= abs(ideal[pending[0]] - (clock + size)):
+                        emit_block(pending.pop(0))
+                        clock += block_h[len(done) - 1]
                     row(name, size / 2, reason, posture)
                     clock += size
-                    continue
-                while pending and abs(ideal[pending[0]] - clock) <= abs(ideal[pending[0]] - (clock + size)):
-                    emit_block(pending.pop(0))
-                    clock += block_h[len(done) - 1]
+                while pending:
+                    part = pending.pop(0)
+                    emit_block(part)
+                    clock += block_h[part]
+                return clock
+
+            done = []
+
+            def emit_block(part):
+                done.append(part)
+                row("베트남어 어휘 학습 · %s 과제 묶음 (%d/5)" % (DAYS[part], part + 1), blocks[part], "vocab", "stand", {"kind": "course-vocab", "part": part})
+                row("파수대 어휘 학습 · %s 과제 묶음 (%d/5)" % (DAYS[part], part + 1), WT_BLOCK, "wtvocab", "stand", {"kind": "watchtower-vocab", "part": part})
+
+            ideal = {0: 16, 1: 44, 2: 72, 3: 140 + G, 4: 168 + G}   # half minutes
+            row(OPEN, 4, "open", "stand")
+            place(pre, ideal, [0, 1, 2], 8)
+            row(BREAK, 10, "break", "rest")
+            row(MINGLE, 10, "mingle", "move")
+            for name, size, reason, posture, _pin in group_items:
                 row(name, size / 2, reason, posture)
-                clock += size
-            while pending:
-                part = pending.pop(0)
-                emit_block(part)
-                clock += block_h[part]
-            return clock
-
-        done = []
-
-        def emit_block(part):
-            done.append(part)
-            row("베트남어 어휘 학습 · %s 과제 묶음 (%d/5)" % (DAYS[part], part + 1), blocks[part], "vocab", "stand", {"kind": "course-vocab", "part": part})
-            row("파수대 어휘 학습 · %s 과제 묶음 (%d/5)" % (DAYS[part], part + 1), WT_BLOCK, "wtvocab", "stand", {"kind": "watchtower-vocab", "part": part})
-
-        ideal = {0: 16, 1: 44, 2: 72, 3: 140 + G, 4: 168 + G}   # half minutes
-        row(OPEN, 4, "open", "stand")
-        place(pre, ideal, [0, 1, 2], 8)
-        row(BREAK, 10, "break", "rest")
-        row(MINGLE, 10, "mingle", "move")
-        for name, size, reason, posture, _pin in group_items:
-            row(name, size / 2, reason, posture)
-        place(post, ideal, [3, 4], 140 + G)
+            place(post, ideal, [3, 4], 140 + G)
+        else:
+            row(OPEN, 4, "open", "stand")
+            for name, size, reason, posture, _pin in pre:
+                row(name, size / 2, reason, posture)
+            row(STUDENT_ASSIGN, STUDENT_ASSIGN_MIN, "studentassign", "sit")
+            row(BREAK, 10, "break", "rest")
+            row(MINGLE, 10, "mingle", "move")
+            for name, size, reason, posture, _pin in group_items:
+                row(name, size / 2, reason, posture)
+            for name, size, reason, posture, _pin in post:
+                row(name, size / 2, reason, posture)
+            row(STUDENT_ASSIGN, STUDENT_ASSIGN_MIN, "studentassign", "sit")
     else:
         # The last class (no vocabulary blocks, break, walk-around practice, or homework briefing): the Watchtower meeting
         # rehearsal is one 60-minute seated piece, followed by students' experiences and encouragement talks.
@@ -307,6 +335,7 @@ INSTRUCTORS = {
         "encourage": {"ko": "해당 강사가 학습자들에게 격려사를 전합니다(10분).", "vi": "Giảng viên phụ trách gửi lời khích lệ đến học viên (10 phút)."},
         "encourageco": {"ko": "순회감독자가 학습자들에게 격려사를 전합니다(10분).", "vi": "Anh giám thị vòng quanh gửi lời khích lệ đến học viên (10 phút)."},
         "groupdrill": {"ko": "조별로 연습하고 조장이 조원을 개별적으로 도와줍니다.", "vi": "Luyện tập theo nhóm, tổ trưởng giúp từng thành viên."},
+        "studentassign": {"ko": "조별로 앉아 학생 과제를 준비하고 연습하며 조장이 조원을 개별적으로 도와줍니다.", "vi": "Ngồi theo nhóm để chuẩn bị và tập luyện bài tập học viên; tổ trưởng giúp từng thành viên."},
         "tone": {"ko": "B 강사가 각 단어를 3번씩 읽어 줍니다.", "vi": "Giảng viên B đọc mỗi từ 3 lần."},
         "bookreview": {"ko": "A 강사가 책명 복습을 이끌고 학생들이 풍선을 튕기며 책명을 읽습니다(#5).", "vi": "Giảng viên A hướng dẫn ôn tên sách, học viên vừa tung bóng vừa đọc (#5)."},
         "bookname": {"ko": "보조자가 각 책명을 3번씩 읽어 줍니다.", "vi": "Trợ giảng đọc mỗi tên sách 3 lần."},
@@ -333,6 +362,7 @@ def main():
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "teaching_guide.json")
     data = json.load(open(path, encoding="utf-8"))
     guide = data["jeonju"]
+    guide.setdefault("viText", {})[STUDENT_ASSIGN] = "Chuẩn bị và tập luyện bài tập học viên"
     for u in guide["units"]:
         u["timePlan"] = rebuild(u["timePlan"], u["unit"])
         if u["unit"] == 16:

@@ -27,7 +27,14 @@ def verify(plan, unit):
         clock += p[1]
     assert clock == 120
     assert not any(p[0].endswith(' (이어서)') for p in plan), 'every item is one piece'
-    if general:
+    if 7 <= unit <= 15:
+        assert not general and not wt, f'unit {unit} must have no vocabulary blocks'
+        sa = [(at, p) for at, p in zip([sum(x[1] for x in plan[:i]) for i in range(len(plan))], plan) if p[0] == '학생 과제 준비 및 연습']
+        assert len(sa) == 2, f'unit {unit} must have two student assignment blocks'
+        assert sa[0][0] < 50 < sa[1][0], f'unit {unit} student assignment blocks must be before and after break'
+        for _, p in sa:
+            assert p[1] == 15 and p[2] == 'group' and p[4] == 'sit' and p[3] == 'studentassign', p
+    elif general:
         block = 6.5 if unit <= 2 else 4.5
         g = sum(p[1] for p in plan if len(p) == 5 and p[2] == 'group' and p[4] == 'move' and p[3] != 'mingle')
         ideal = [8, 22, 36, 70 + g, 84 + g]

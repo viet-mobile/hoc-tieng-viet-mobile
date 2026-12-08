@@ -2305,28 +2305,6 @@
             "stand"
           ],
           [
-            "베트남어 어휘 학습 · 월요일 과제 묶음 (1/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 0
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 월요일 과제 묶음 (1/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 0
-            }
-          ],
-          [
             "성조연습, 연속성조",
             8,
             "group",
@@ -2341,54 +2319,24 @@
             "stand"
           ],
           [
-            "베트남어 어휘 학습 · 화요일 과제 묶음 (2/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 1
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 화요일 과제 묶음 (2/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 1
-            }
-          ],
-          [
-            "베트남어 어휘 학습 · 수요일 과제 묶음 (3/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 2
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 수요일 과제 묶음 (3/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 2
-            }
-          ],
-          [
             "범용언어 생성법을 통한 베트남어 문장 만들기",
             15,
             "A",
             "sentence",
+            "sit"
+          ],
+          [
+            "일상 회화 14~15번",
+            3,
+            "B",
+            "conversation",
+            "stand"
+          ],
+          [
+            "학생 과제 준비 및 연습",
+            15,
+            "group",
+            "studentassign",
             "sit"
           ],
           [
@@ -2406,62 +2354,11 @@
             "move"
           ],
           [
-            "베트남어 어휘 학습 · 목요일 과제 묶음 (4/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 3
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 목요일 과제 묶음 (4/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 3
-            }
-          ],
-          [
-            "일상 회화 14~15번",
-            3,
-            "B",
-            "conversation",
-            "stand"
-          ],
-          [
             "베트남어로 일기쓰고 발표",
             8.5,
             "A",
             "feedback",
             "sit"
-          ],
-          [
-            "베트남어 어휘 학습 · 금요일 과제 묶음 (5/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 4
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 금요일 과제 묶음 (5/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 4
-            }
           ],
           [
             "베트남어 기초 핵심 문형 (A1/A2) 1~3",
@@ -2520,6 +2417,13 @@
             "sit"
           ],
           [
+            "학생 과제 준비 및 연습",
+            15,
+            "group",
+            "studentassign",
+            "sit"
+          ],
+          [
             "과제 확인·안내",
             5,
             "A",
@@ -2574,28 +2478,6 @@
             "stand"
           ],
           [
-            "베트남어 어휘 학습 · 월요일 과제 묶음 (1/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 0
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 월요일 과제 묶음 (1/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 0
-            }
-          ],
-          [
             "성조연습, 연속성조",
             8,
             "group",
@@ -2610,54 +2492,24 @@
             "stand"
           ],
           [
-            "베트남어 어휘 학습 · 화요일 과제 묶음 (2/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 1
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 화요일 과제 묶음 (2/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 1
-            }
-          ],
-          [
-            "베트남어 어휘 학습 · 수요일 과제 묶음 (3/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 2
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 수요일 과제 묶음 (3/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 2
-            }
-          ],
-          [
             "범용언어 생성법을 통한 베트남어 문장 만들기",
-            15,
+            14.5,
             "A",
             "sentence",
+            "sit"
+          ],
+          [
+            "위치 전치사와 길찾기 대화문",
+            3.5,
+            "A",
+            "conversation",
+            "stand"
+          ],
+          [
+            "학생 과제 준비 및 연습",
+            15,
+            "group",
+            "studentassign",
             "sit"
           ],
           [
@@ -2673,35 +2525,6 @@
             "group",
             "mingle",
             "move"
-          ],
-          [
-            "베트남어 어휘 학습 · 목요일 과제 묶음 (4/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 3
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 목요일 과제 묶음 (4/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 3
-            }
-          ],
-          [
-            "위치 전치사와 길찾기 대화문",
-            3.5,
-            "A",
-            "conversation",
-            "stand"
           ],
           [
             "베트남어 기초 핵심 문형 (A1/A2) 4~6",
@@ -2723,28 +2546,6 @@
             "B",
             "conversation",
             "stand"
-          ],
-          [
-            "베트남어 어휘 학습 · 금요일 과제 묶음 (5/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 4
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 금요일 과제 묶음 (5/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 4
-            }
           ],
           [
             "이웃 사람과의 대화 3번",
@@ -2769,7 +2570,7 @@
           ],
           [
             "일반 문법 93~105번",
-            7,
+            7.5,
             "A",
             "grammar",
             "sit"
@@ -2800,6 +2601,13 @@
             1,
             "A",
             "reading",
+            "sit"
+          ],
+          [
+            "학생 과제 준비 및 연습",
+            15,
+            "group",
+            "studentassign",
             "sit"
           ],
           [
@@ -2863,28 +2671,6 @@
             "stand"
           ],
           [
-            "베트남어 어휘 학습 · 월요일 과제 묶음 (1/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 0
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 월요일 과제 묶음 (1/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 0
-            }
-          ],
-          [
             "범용언어 생성법을 통한 베트남어 문장 만들기",
             13.5,
             "A",
@@ -2892,91 +2678,11 @@
             "sit"
           ],
           [
-            "베트남어 어휘 학습 · 화요일 과제 묶음 (2/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 1
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 화요일 과제 묶음 (2/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 1
-            }
-          ],
-          [
-            "베트남어 어휘 학습 · 수요일 과제 묶음 (3/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 2
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 수요일 과제 묶음 (3/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 2
-            }
-          ],
-          [
             "베트남어 노래 (18번)",
             9.5,
             "B",
             "model",
             "stand"
-          ],
-          [
-            "휴식",
-            10,
-            null,
-            "break",
-            "rest"
-          ],
-          [
-            "돌아다니며 상호 대화 실습 (오늘 배운 표현으로)",
-            10,
-            "group",
-            "mingle",
-            "move"
-          ],
-          [
-            "베트남어 어휘 학습 · 목요일 과제 묶음 (4/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 3
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 목요일 과제 묶음 (4/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 3
-            }
           ],
           [
             "움직임을 나타내는 동사",
@@ -3000,33 +2706,32 @@
             "sit"
           ],
           [
+            "학생 과제 준비 및 연습",
+            15,
+            "group",
+            "studentassign",
+            "sit"
+          ],
+          [
+            "휴식",
+            10,
+            null,
+            "break",
+            "rest"
+          ],
+          [
+            "돌아다니며 상호 대화 실습 (오늘 배운 표현으로)",
+            10,
+            "group",
+            "mingle",
+            "move"
+          ],
+          [
             "일상 회화 17번",
             2.5,
             "B",
             "conversation",
             "stand"
-          ],
-          [
-            "베트남어 어휘 학습 · 금요일 과제 묶음 (5/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 4
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 금요일 과제 묶음 (5/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 4
-            }
           ],
           [
             "이웃 사람과의 대화 4번",
@@ -3068,6 +2773,13 @@
             1,
             "A",
             "reading",
+            "sit"
+          ],
+          [
+            "학생 과제 준비 및 연습",
+            15,
+            "group",
+            "studentassign",
             "sit"
           ],
           [
@@ -3129,30 +2841,8 @@
             "stand"
           ],
           [
-            "베트남어 어휘 학습 · 월요일 과제 묶음 (1/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 0
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 월요일 과제 묶음 (1/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 0
-            }
-          ],
-          [
             "범용언어 생성법을 통한 베트남어 문장 만들기",
-            6,
+            7,
             "A",
             "sentence",
             "sit"
@@ -3165,55 +2855,11 @@
             "stand"
           ],
           [
-            "베트남어 어휘 학습 · 화요일 과제 묶음 (2/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 1
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 화요일 과제 묶음 (2/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 1
-            }
-          ],
-          [
             "베트남어 연구용 파수대 읽기 연습",
-            9,
+            10.5,
             "A",
             "reading",
             "sit"
-          ],
-          [
-            "베트남어 어휘 학습 · 수요일 과제 묶음 (3/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 2
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 수요일 과제 묶음 (3/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 2
-            }
           ],
           [
             "베트남어로 기도 준비하기",
@@ -3224,10 +2870,17 @@
           ],
           [
             "이웃 사람과의 대화 5번",
-            4.5,
+            5,
             "B",
             "conversation",
             "stand"
+          ],
+          [
+            "학생 과제 준비 및 연습",
+            15,
+            "group",
+            "studentassign",
+            "sit"
           ],
           [
             "휴식",
@@ -3244,55 +2897,11 @@
             "move"
           ],
           [
-            "베트남어 어휘 학습 · 목요일 과제 묶음 (4/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 3
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 목요일 과제 묶음 (4/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 3
-            }
-          ],
-          [
             "연결사",
-            8,
+            7,
             "A",
             "grammar",
             "sit"
-          ],
-          [
-            "베트남어 어휘 학습 · 금요일 과제 묶음 (5/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 4
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 금요일 과제 묶음 (5/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 4
-            }
           ],
           [
             "베트남어 기초 핵심 문형 (A1/A2) 10~12",
@@ -3317,14 +2926,14 @@
           ],
           [
             "일상 생활 문장 109~120번",
-            3,
+            2.5,
             "B",
             "conversation",
             "stand"
           ],
           [
             "일반 문법 119~131번",
-            8,
+            7,
             "A",
             "grammar",
             "sit"
@@ -3338,7 +2947,7 @@
           ],
           [
             "행누 9과: 기도로 하느님께 가까이 가십시오 (읽기 연습)",
-            2.5,
+            2,
             "A",
             "reading",
             "sit"
@@ -3355,6 +2964,13 @@
             1,
             "A",
             "reading",
+            "sit"
+          ],
+          [
+            "학생 과제 준비 및 연습",
+            15,
+            "group",
+            "studentassign",
             "sit"
           ],
           [
@@ -3418,28 +3034,6 @@
             "stand"
           ],
           [
-            "베트남어 어휘 학습 · 월요일 과제 묶음 (1/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 0
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 월요일 과제 묶음 (1/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 0
-            }
-          ],
-          [
             "범용언어 생성법을 통한 베트남어 문장 만들기",
             6.5,
             "A",
@@ -3447,61 +3041,38 @@
             "sit"
           ],
           [
-            "베트남어 어휘 학습 · 화요일 과제 묶음 (2/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 1
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 화요일 과제 묶음 (2/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 1
-            }
-          ],
-          [
             "집회 사회 표현 연습 (형제)",
-            7.5,
+            8,
             "A",
             "rehearsal",
             "stand"
           ],
           [
-            "베트남어 어휘 학습 · 수요일 과제 묶음 (3/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 2
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 수요일 과제 묶음 (3/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 2
-            }
-          ],
-          [
             "파수대 발표 준비 (형제, 자매)",
-            9,
+            9.5,
             "A",
             "rehearsal",
+            "sit"
+          ],
+          [
+            "베트남어 기초 핵심 문형 (A1/A2) 13~15",
+            1,
+            "A",
+            "grammar",
+            "sit"
+          ],
+          [
+            "베트남어 어순 단원 13~14",
+            1,
+            "A",
+            "grammar",
+            "sit"
+          ],
+          [
+            "학생 과제 준비 및 연습",
+            15,
+            "group",
+            "studentassign",
             "sit"
           ],
           [
@@ -3519,69 +3090,11 @@
             "move"
           ],
           [
-            "베트남어 어휘 학습 · 목요일 과제 묶음 (4/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 3
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 목요일 과제 묶음 (4/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 3
-            }
-          ],
-          [
-            "베트남어 기초 핵심 문형 (A1/A2) 13~15",
-            1,
-            "A",
-            "grammar",
-            "sit"
-          ],
-          [
-            "베트남어 어순 단원 13~14",
-            1,
-            "A",
-            "grammar",
-            "sit"
-          ],
-          [
             "일상 회화 19번",
             3,
             "B",
             "conversation",
             "stand"
-          ],
-          [
-            "베트남어 어휘 학습 · 금요일 과제 묶음 (5/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 4
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 금요일 과제 묶음 (5/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 4
-            }
           ],
           [
             "이웃 사람과의 대화 6번",
@@ -3606,14 +3119,14 @@
           ],
           [
             "일반 문법 132~144번",
-            8,
+            7.5,
             "A",
             "grammar",
             "sit"
           ],
           [
             "행누 10과: 여호와의 증인의 모임에 참석하면 어떤 유익이 있습니까? (읽기 연습)",
-            6.5,
+            6,
             "A",
             "reading",
             "sit"
@@ -3623,6 +3136,13 @@
             1,
             "A",
             "reading",
+            "sit"
+          ],
+          [
+            "학생 과제 준비 및 연습",
+            15,
+            "group",
+            "studentassign",
             "sit"
           ],
           [
@@ -3687,55 +3207,11 @@
             "stand"
           ],
           [
-            "베트남어 어휘 학습 · 월요일 과제 묶음 (1/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 0
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 월요일 과제 묶음 (1/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 0
-            }
-          ],
-          [
             "베트남어 문법 특강",
-            12.5,
+            12,
             "A",
             "grammar",
             "sit"
-          ],
-          [
-            "베트남어 어휘 학습 · 화요일 과제 묶음 (2/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 1
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 화요일 과제 묶음 (2/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 1
-            }
           ],
           [
             "일상 회화 20번",
@@ -3745,32 +3221,24 @@
             "stand"
           ],
           [
-            "베트남어 어휘 학습 · 수요일 과제 묶음 (3/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 2
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 수요일 과제 묶음 (3/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 2
-            }
-          ],
-          [
             "상황별 실연 준비",
-            12,
+            11.5,
             "A",
             "rehearsal",
+            "sit"
+          ],
+          [
+            "베트남어 남북 단어 차이",
+            4,
+            "B",
+            "native",
+            "sit"
+          ],
+          [
+            "학생 과제 준비 및 연습",
+            15,
+            "group",
+            "studentassign",
             "sit"
           ],
           [
@@ -3788,35 +3256,6 @@
             "move"
           ],
           [
-            "베트남어 어휘 학습 · 목요일 과제 묶음 (4/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 3
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 목요일 과제 묶음 (4/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 3
-            }
-          ],
-          [
-            "베트남어 남북 단어 차이",
-            4,
-            "B",
-            "native",
-            "sit"
-          ],
-          [
             "베트남어 기초 핵심 문형 (A1/A2) 16~17",
             1,
             "A",
@@ -3831,30 +3270,8 @@
             "sit"
           ],
           [
-            "베트남어 어휘 학습 · 금요일 과제 묶음 (5/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 4
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 금요일 과제 묶음 (5/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 4
-            }
-          ],
-          [
             "이웃 사람과의 대화 7번",
-            6.5,
+            7,
             "B",
             "conversation",
             "stand"
@@ -3875,7 +3292,7 @@
           ],
           [
             "일반 문법 145~157번",
-            8,
+            8.5,
             "A",
             "grammar",
             "sit"
@@ -3892,6 +3309,13 @@
             1,
             "A",
             "reading",
+            "sit"
+          ],
+          [
+            "학생 과제 준비 및 연습",
+            15,
+            "group",
+            "studentassign",
             "sit"
           ],
           [
@@ -3956,28 +3380,6 @@
             "stand"
           ],
           [
-            "베트남어 어휘 학습 · 월요일 과제 묶음 (1/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 0
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 월요일 과제 묶음 (1/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 0
-            }
-          ],
-          [
             "베트남어 노래 (46번, 졸업식 노래) 준비",
             7.5,
             "B",
@@ -3992,28 +3394,6 @@
             "sit"
           ],
           [
-            "베트남어 어휘 학습 · 화요일 과제 묶음 (2/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 1
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 화요일 과제 묶음 (2/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 1
-            }
-          ],
-          [
             "베트남어 집회 리허설",
             17,
             "A",
@@ -4021,26 +3401,18 @@
             "stand"
           ],
           [
-            "베트남어 어휘 학습 · 수요일 과제 묶음 (3/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 2
-            }
+            "베트남어 B1/B2 문형 1~5 (A–Z 문법 사전)",
+            3,
+            "A",
+            "grammar",
+            "sit"
           ],
           [
-            "파수대 어휘 학습 · 수요일 과제 묶음 (3/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 2
-            }
+            "학생 과제 준비 및 연습",
+            15,
+            "group",
+            "studentassign",
+            "sit"
           ],
           [
             "휴식",
@@ -4057,62 +3429,11 @@
             "move"
           ],
           [
-            "베트남어 어휘 학습 · 목요일 과제 묶음 (4/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 3
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 목요일 과제 묶음 (4/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 3
-            }
-          ],
-          [
-            "베트남어 B1/B2 문형 1~5 (A–Z 문법 사전)",
-            3,
-            "A",
-            "grammar",
-            "sit"
-          ],
-          [
             "일상 회화 21번",
             3,
             "B",
             "conversation",
             "stand"
-          ],
-          [
-            "베트남어 어휘 학습 · 금요일 과제 묶음 (5/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 4
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 금요일 과제 묶음 (5/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 4
-            }
           ],
           [
             "이웃 사람과의 대화 8번",
@@ -4154,6 +3475,13 @@
             1,
             "A",
             "reading",
+            "sit"
+          ],
+          [
+            "학생 과제 준비 및 연습",
+            15,
+            "group",
+            "studentassign",
             "sit"
           ],
           [
@@ -4217,55 +3545,11 @@
             "stand"
           ],
           [
-            "베트남어 어휘 학습 · 월요일 과제 묶음 (1/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 0
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 월요일 과제 묶음 (1/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 0
-            }
-          ],
-          [
             "졸업식 준비 (임명)",
-            10.5,
+            11,
             "A",
             "ceremony",
             "stand"
-          ],
-          [
-            "베트남어 어휘 학습 · 화요일 과제 묶음 (2/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 1
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 화요일 과제 묶음 (2/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 1
-            }
           ],
           [
             "베트남어 어순 단원 19~20",
@@ -4282,28 +3566,6 @@
             "sit"
           ],
           [
-            "베트남어 어휘 학습 · 수요일 과제 묶음 (3/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 2
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 수요일 과제 묶음 (3/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 2
-            }
-          ],
-          [
             "이웃 사람과의 대화 9번",
             9,
             "B",
@@ -4315,6 +3577,20 @@
             1,
             "A",
             "culture",
+            "sit"
+          ],
+          [
+            "일상 생활 문장 157~168번",
+            2.5,
+            "B",
+            "conversation",
+            "stand"
+          ],
+          [
+            "학생 과제 준비 및 연습",
+            15,
+            "group",
+            "studentassign",
             "sit"
           ],
           [
@@ -4339,62 +3615,11 @@
             "move"
           ],
           [
-            "베트남어 어휘 학습 · 목요일 과제 묶음 (4/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 3
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 목요일 과제 묶음 (4/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 3
-            }
-          ],
-          [
-            "일상 생활 문장 157~168번",
-            2.5,
-            "B",
-            "conversation",
-            "stand"
-          ],
-          [
             "일반 문법 171~183번",
-            9,
+            8.5,
             "A",
             "grammar",
             "sit"
-          ],
-          [
-            "베트남어 어휘 학습 · 금요일 과제 묶음 (5/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 4
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 금요일 과제 묶음 (5/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 4
-            }
           ],
           [
             "행누: 1부 복습 (읽기 연습)",
@@ -4408,6 +3633,13 @@
             5,
             "A",
             "reading",
+            "sit"
+          ],
+          [
+            "학생 과제 준비 및 연습",
+            15,
+            "group",
+            "studentassign",
             "sit"
           ],
           [
@@ -4471,90 +3703,38 @@
           ],
           [
             "16주간 배운 발음·성조 총복습",
-            4.5,
+            5,
             "B",
             "tone",
             "stand"
           ],
           [
-            "베트남어 어휘 학습 · 월요일 과제 묶음 (1/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 0
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 월요일 과제 묶음 (1/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 0
-            }
-          ],
-          [
             "행누 1과로 성서 연구 사회 실습",
-            9.5,
+            10,
             "A",
             "rehearsal",
             "sit"
           ],
           [
-            "베트남어 어휘 학습 · 화요일 과제 묶음 (2/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 1
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 화요일 과제 묶음 (2/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 1
-            }
-          ],
-          [
-            "베트남어 어휘 학습 · 수요일 과제 묶음 (3/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 2
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 수요일 과제 묶음 (3/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 2
-            }
-          ],
-          [
             "파수대 집회 실연 리허설 (사회, 낭독, 발표)",
-            14,
+            15,
             "A",
             "rehearsal",
             "stand"
+          ],
+          [
+            "베트남어 B1/B2 문형 11~15 (A–Z 문법 사전)",
+            1,
+            "A",
+            "grammar",
+            "sit"
+          ],
+          [
+            "학생 과제 준비 및 연습",
+            15,
+            "group",
+            "studentassign",
+            "sit"
           ],
           [
             "휴식",
@@ -4578,62 +3758,11 @@
             "move"
           ],
           [
-            "베트남어 어휘 학습 · 목요일 과제 묶음 (4/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 3
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 목요일 과제 묶음 (4/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 3
-            }
-          ],
-          [
-            "베트남어 B1/B2 문형 11~15 (A–Z 문법 사전)",
-            1,
-            "A",
-            "grammar",
-            "sit"
-          ],
-          [
             "이웃 사람과의 대화 10번",
-            9.5,
+            8.5,
             "B",
             "conversation",
             "stand"
-          ],
-          [
-            "베트남어 어휘 학습 · 금요일 과제 묶음 (5/5)",
-            4.5,
-            "assist",
-            "vocab",
-            "stand",
-            {
-              "kind": "course-vocab",
-              "part": 4
-            }
-          ],
-          [
-            "파수대 어휘 학습 · 금요일 과제 묶음 (5/5)",
-            1.5,
-            "B",
-            "wtvocab",
-            "stand",
-            {
-              "kind": "watchtower-vocab",
-              "part": 4
-            }
           ],
           [
             "문화 16번",
@@ -4651,9 +3780,16 @@
           ],
           [
             "일반 문법 184~196번",
-            11,
+            10,
             "A",
             "grammar",
+            "sit"
+          ],
+          [
+            "학생 과제 준비 및 연습",
+            15,
+            "group",
+            "studentassign",
             "sit"
           ],
           [
@@ -5510,7 +4646,8 @@
       "베트남어 성경 책명 읽기 연습 1 (창세기-시편) 복습": "Ôn tập luyện đọc tên các sách Kinh Thánh tiếng Việt 1 (Sáng thế – Thi thiên)",
       "#5 풍선: 베트남어 숫자 복습과 성경 책명 읽기 연습 1(창세기-시편) 복습을 풍선을 튕기며 각각 7분씩 한다.": "#5 Bóng bay: ôn tập số đếm tiếng Việt và luyện đọc tên sách Kinh Thánh 1 (Sáng thế – Thi thiên) khi tung bóng, mỗi phần 7 phút.",
       "수업은 B 강사의 자음·모음 발음 복습(5분)으로 시작한다.": "Buổi học bắt đầu bằng phần ôn phát âm phụ âm, nguyên âm của giảng viên B (5 phút).",
-      "순회감독자 격려사": "Lời khích lệ của giám thị vòng quanh"
+      "순회감독자 격려사": "Lời khích lệ của giám thị vòng quanh",
+      "학생 과제 준비 및 연습": "Chuẩn bị và tập luyện bài tập học viên"
     },
     "instructors": {
       "title": {
@@ -5653,6 +4790,10 @@
         "groupdrill": {
           "ko": "조별로 연습하고 조장이 조원을 개별적으로 도와줍니다.",
           "vi": "Luyện tập theo nhóm, tổ trưởng giúp từng thành viên."
+        },
+        "studentassign": {
+          "ko": "조별로 앉아 학생 과제를 준비하고 연습하며 조장이 조원을 개별적으로 도와줍니다.",
+          "vi": "Ngồi theo nhóm để chuẩn bị và tập luyện bài tập học viên; tổ trưởng giúp từng thành viên."
         },
         "tone": {
           "ko": "B 강사가 각 단어를 3번씩 읽어 줍니다.",

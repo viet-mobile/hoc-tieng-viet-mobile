@@ -7452,7 +7452,8 @@
             "휴식": {ko:"휴식 후 다음 시간표 항목부터 수업을 계속합니다.",vi:"Nghỉ giải lao, sau đó tiếp tục mục kế tiếp trong thời khóa biểu.",en:"Take a break, then continue with the next timetable item."},
             "항목 전환·여유": {ko:"다음 순서의 담당자와 자료를 준비합니다.",vi:"Chuẩn bị người phụ trách và tài liệu cho phần tiếp theo.",en:"Prepare the participants and materials for the next part."},
             "졸업식 준비 (임명)": {ko:"졸업식 순서와 각 역할의 담당자를 확인하고 준비합니다.",vi:"Xác nhận chương trình lễ tốt nghiệp và người phụ trách từng phần.",en:"Confirm the graduation programme and the assigned participants."},
-            "졸업": {ko:"강사의 안내에 따라 졸업 순서를 진행합니다.",vi:"Tiến hành lễ tốt nghiệp theo hướng dẫn của giảng viên.",en:"Follow the instructor’s guidance for graduation."}
+            "졸업": {ko:"강사의 안내에 따라 졸업 순서를 진행합니다.",vi:"Tiến hành lễ tốt nghiệp theo hướng dẫn của giảng viên.",en:"Follow the instructor’s guidance for graduation."},
+            "학생 과제 준비 및 연습": {ko:"조별로 앉아 학생 과제를 준비하고 연습합니다.",vi:"Ngồi theo nhóm để chuẩn bị và tập luyện bài tập học viên.",en:"Sit in groups to prepare and practice student assignments."}
           };
           var note = activityNotes[name] ? (activityNotes[name][currentLang] || activityNotes[name].en) : currentLang === "vi" ? "Làm theo hướng dẫn của giảng viên trong thời gian đã ghi." : currentLang === "ko" ? "표시된 시간 동안 강사의 안내에 따라 진행합니다." : "Follow the instructor’s guidance during the allotted time.";
           shortcut = coursePlanLocalButton(name === "과제 확인·안내" ? "homework" : "instructions", note);
@@ -7859,7 +7860,7 @@
   // class that follows it directly and reviews the class held last; both lists are the timetable's own items, cut into five
   // Mon-Fri parts by minutes in timetable order. [일반 문법], 행누/랑제 reading, songs and vocabulary are added by their own
   // layers afterwards, so they are not repeated here.
-  var COURSE_TT_SKIP = /^(시작 노래·기도|마치는 노래·기도|과제 확인·안내|휴식|항목 전환·여유|돌아다니며 상호 대화 실습|일반 문법|행누|랑제|A 강사 격려사|B 강사 격려사)/;
+  var COURSE_TT_SKIP = /^(시작 노래·기도|마치는 노래·기도|과제 확인·안내|휴식|항목 전환·여유|돌아다니며 상호 대화 실습|학생 과제 준비 및 연습|일반 문법|행누|랑제|A 강사 격려사|B 강사 격려사)/;
   var courseTtLookup = null;
   function courseTtKnownItem(ko) {
     if (!courseTtLookup) {
@@ -9417,43 +9418,45 @@ function verifyDistribution(units, dist, pins) {
     if (typeof STUDY_GROUPS !== "undefined" && STUDY_GROUPS) {
       (Array.isArray(STUDY_GROUPS) ? STUDY_GROUPS : [STUDY_GROUPS]).forEach(function (sg) { html += renderStudyGroupsBlock(sg); });
     }
-    // 강사 면담 (JEONJU): who is interviewed after which class (15 minutes); a past date is dimmed, the next one is marked.
+    // 강사 면담 (JEONJU): who is interviewed after which class (15 minutes); past dates are removed automatically, the next one is marked.
     if (typeof INSTRUCTOR_INTERVIEWS !== "undefined" && INSTRUCTOR_INTERVIEWS.slots && INSTRUCTOR_INTERVIEWS.slots.length) {
-      var callNames = {};
-      var allGroupSets = [];
-      if (typeof TEMP_STUDY_GROUPS !== "undefined" && TEMP_STUDY_GROUPS) allGroupSets = allGroupSets.concat(Array.isArray(TEMP_STUDY_GROUPS) ? TEMP_STUDY_GROUPS : [TEMP_STUDY_GROUPS]);
-      if (typeof STUDY_GROUPS !== "undefined" && STUDY_GROUPS) allGroupSets = allGroupSets.concat(Array.isArray(STUDY_GROUPS) ? STUDY_GROUPS : [STUDY_GROUPS]);
-      allGroupSets.forEach(function (sg) { if (sg && sg.groups) sg.groups.forEach(function (g) { g.members.forEach(function (m) { if (!callNames[m[1]]) callNames[m[1]] = m[0]; }); }); });
-      if (typeof CLASS_ROSTER !== "undefined" && CLASS_ROSTER) {
-        CLASS_ROSTER.forEach(function (sec) {
-          if (sec && sec.members) sec.members.forEach(function (m) {
-            var ko = m[0], vn = m[2] ? m[2].replace(/^(anh|chị|em)\s+/i, "") : (m[1] ? m[1].split(" ").pop() : "");
-            if (ko && vn && !callNames[ko]) callNames[ko] = vn;
-          });
-        });
-      }
       var nowD = new Date(), todayIso = nowD.getFullYear() + "-" + ("0" + (nowD.getMonth() + 1)).slice(-2) + "-" + ("0" + nowD.getDate()).slice(-2);
-      var nextIso = "";
-      INSTRUCTOR_INTERVIEWS.slots.forEach(function (sl) { if (!nextIso && sl.date >= todayIso) nextIso = sl.date; });
-      var intLocale = { zh_cn: "zh-CN", zh: "zh-TW" }[currentLang] || currentLang;
-      function interviewDay(iso) {
-        var p = iso.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2], 12);
-        try { return d.toLocaleDateString(intLocale, { month: "numeric", day: "numeric", weekday: "short" }); } catch (eDay) { return iso; }
-      }
-      var intTitle = T(INSTRUCTOR_INTERVIEWS.title), intNote = T(INSTRUCTOR_INTERVIEWS.note);
-      html += '<div class="curr-groups curr-interviews"><div class="curr-groups-head">' + escapeHtml(intTitle) +
-        (currentLang === "ko" ? '<span class="curr-groups-head-vi vn">' + escapeHtml(INSTRUCTOR_INTERVIEWS.title.vi) + '</span>' : '') + '</div>';
-      if (intNote) html += '<div class="curr-groups-note">' + escapeHtml(intNote) + '</div>';
-      INSTRUCTOR_INTERVIEWS.slots.forEach(function (sl) {
-        html += '<div class="curr-group-row curr-interview-row' + (sl.date < todayIso ? " is-past" : "") + (sl.date === nextIso ? " is-next" : "") + '">' +
-          '<div class="curr-interview-date">' + escapeHtml(interviewDay(sl.date)) + '</div><div class="curr-group-members">';
-        sl.members.forEach(function (name) {
-          html += '<span class="curr-group-member"><span class="vn">' + escapeHtml(callNames[name] || name) + '</span>' +
-            (callNames[name] ? ' <span class="curr-group-ko">(' + escapeHtml(name) + ')</span>' : '') + '</span>';
+      var upcomingSlots = INSTRUCTOR_INTERVIEWS.slots.filter(function (sl) { return sl.date >= todayIso; });
+      if (upcomingSlots.length) {
+        var callNames = {};
+        var allGroupSets = [];
+        if (typeof TEMP_STUDY_GROUPS !== "undefined" && TEMP_STUDY_GROUPS) allGroupSets = allGroupSets.concat(Array.isArray(TEMP_STUDY_GROUPS) ? TEMP_STUDY_GROUPS : [TEMP_STUDY_GROUPS]);
+        if (typeof STUDY_GROUPS !== "undefined" && STUDY_GROUPS) allGroupSets = allGroupSets.concat(Array.isArray(STUDY_GROUPS) ? STUDY_GROUPS : [STUDY_GROUPS]);
+        allGroupSets.forEach(function (sg) { if (sg && sg.groups) sg.groups.forEach(function (g) { g.members.forEach(function (m) { if (!callNames[m[1]]) callNames[m[1]] = m[0]; }); }); });
+        if (typeof CLASS_ROSTER !== "undefined" && CLASS_ROSTER) {
+          CLASS_ROSTER.forEach(function (sec) {
+            if (sec && sec.members) sec.members.forEach(function (m) {
+              var ko = m[0], vn = m[2] ? m[2].replace(/^(anh|chị|em)\s+/i, "") : (m[1] ? m[1].split(" ").pop() : "");
+              if (ko && vn && !callNames[ko]) callNames[ko] = vn;
+            });
+          });
+        }
+        var nextIso = upcomingSlots[0].date;
+        var intLocale = { zh_cn: "zh-CN", zh: "zh-TW" }[currentLang] || currentLang;
+        function interviewDay(iso) {
+          var p = iso.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2], 12);
+          try { return d.toLocaleDateString(intLocale, { month: "numeric", day: "numeric", weekday: "short" }); } catch (eDay) { return iso; }
+        }
+        var intTitle = T(INSTRUCTOR_INTERVIEWS.title), intNote = T(INSTRUCTOR_INTERVIEWS.note);
+        html += '<div class="curr-groups curr-interviews"><div class="curr-groups-head">' + escapeHtml(intTitle) +
+          (currentLang === "ko" ? '<span class="curr-groups-head-vi vn">' + escapeHtml(INSTRUCTOR_INTERVIEWS.title.vi) + '</span>' : '') + '</div>';
+        if (intNote) html += '<div class="curr-groups-note">' + escapeHtml(intNote) + '</div>';
+        upcomingSlots.forEach(function (sl) {
+          html += '<div class="curr-group-row curr-interview-row' + (sl.date === nextIso ? " is-next" : "") + '">' +
+            '<div class="curr-interview-date">' + escapeHtml(interviewDay(sl.date)) + '</div><div class="curr-group-members">';
+          sl.members.forEach(function (name) {
+            html += '<span class="curr-group-member"><span class="vn">' + escapeHtml(callNames[name] || name) + '</span>' +
+              (callNames[name] ? ' <span class="curr-group-ko">(' + escapeHtml(name) + ')</span>' : '') + '</span>';
+          });
+          html += '</div></div>';
         });
-        html += '</div></div>';
-      });
-      html += '</div>';
+        html += '</div>';
+      }
     }
 
     if (sched && sched.preliminaryMeeting) {
