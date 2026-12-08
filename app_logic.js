@@ -8924,7 +8924,9 @@ function verifyDistribution(units, dist, pins) {
         var assistantKey = meta.startDate + '-item-' + num + '-assistant';
         var assignedStudent = getMwbAssignment(studentKey) || item.assignee || '';
         var assignedAssistant = getMwbAssignment(assistantKey) || item.assistant || '';
-        var isTalkMinistry = (titleVi && titleVi.indexOf('Bài giảng') >= 0) || (titleKo && titleKo.indexOf('연설') >= 0);
+        // A talk (5-minute "Bài giảng." / "연설.") is given by ONE brother, whatever the part is called (e.g. "Giải thích niềm tin").
+        var isTalkMinistry = (titleVi && titleVi.indexOf('Bài giảng') >= 0) || (titleKo && titleKo.indexOf('연설') >= 0) ||
+          !!item.single_brother || /^\(\d+ phút\)\s*Bài giảng\./.test(String(parasVi[0] || ''));
         var isDiscussMinistry = (titleVi && titleVi.indexOf('Anh chị sẽ nói gì') >= 0) || (titleKo && titleKo.indexOf('뭐라고 말할 것입니까') >= 0);
         var isSingleBrother = isTalkMinistry || isDiscussMinistry;
 

@@ -114,7 +114,8 @@ def generate_assigned_weeks():
             if it['section'] == 2:
                 title_ko = (it.get('title') or {}).get('ko', '')
                 title_vi = (it.get('title') or {}).get('vi', '')
-                is_talk = '연설' in title_ko or 'Bài giảng' in title_vi
+                is_talk = ('연설' in title_ko or 'Bài giảng' in title_vi or bool(it.get('single_brother'))
+                           or bool(re.match(r'^\(\d+ phút\)\s*Bài giảng\.', (it.get('details_vi') or [''])[0] or '')))
                 is_discuss = '뭐라고 말할 것입니까' in title_ko or 'Anh chị sẽ nói gì' in title_vi
 
                 if is_talk or is_discuss:
