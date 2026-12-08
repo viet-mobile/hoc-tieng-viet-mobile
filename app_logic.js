@@ -8942,8 +8942,8 @@ function verifyDistribution(units, dist, pins) {
 
         if (!isSingleBrother && (item.section === 2 || assignedAssistant || item.assistant)) {
           itemHtml += '<span class="mwb-slot-divider">·</span>';
-          itemHtml += '<span class="mwb-slot-field-label">Trợ thủ (보조자):</span> ';
-          itemHtml += '<span class="mwb-slot-field-val' + (assignedAssistant ? ' assigned' : ' empty') + '" data-mwb-slot-key="' + assistantKey + '" data-slot-type="assistant" role="button" tabindex="0" title="' + (currentLang === "vi" ? "Nhấp để phân công trợ thủ" : "클릭하여 보조자 배정/수정") + '">';
+          itemHtml += '<span class="mwb-slot-field-label">Người phụ giúp (보조자):</span> ';
+          itemHtml += '<span class="mwb-slot-field-val' + (assignedAssistant ? ' assigned' : ' empty') + '" data-mwb-slot-key="' + assistantKey + '" data-slot-type="assistant" role="button" tabindex="0" title="' + (currentLang === "vi" ? "Nhấp để phân công người phụ giúp" : "클릭하여 보조자 배정/수정") + '">';
           itemHtml += assignedAssistant ? escapeHtml(assignedAssistant) : ('[ ' + (currentLang === "vi" ? "Chưa chỉ định" : "보조자 미정") + ' ]');
           itemHtml += '</span>';
         }
@@ -13288,7 +13288,7 @@ function verifyDistribution(units, dist, pins) {
       var slotKey = mwbSlotVal.dataset.mwbSlotKey;
       var slotType = mwbSlotVal.dataset.slotType || "student";
       var currentVal = getMwbAssignment(slotKey) || "";
-      var roleName = (slotType === "assistant") ? (currentLang === "vi" ? "trợ thủ" : "보조자") :
+      var roleName = (slotType === "assistant") ? (currentLang === "vi" ? "người phụ giúp" : "보조자") :
                      (slotType === "conductor") ? (currentLang === "vi" ? "chủ tọa" : "사회자") :
                      (slotType === "reader") ? (currentLang === "vi" ? "người đọc" : "낭독자") :
                      (slotType === "chairman") ? (currentLang === "vi" ? "chủ tọa buổi họp" : "집회 사회자") :
