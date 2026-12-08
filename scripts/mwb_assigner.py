@@ -20,7 +20,7 @@ MEMBERS = [
     {"ko": "이종명", "vi": "Minh", "call": "anh Minh", "gender": "M", "spouse": "이주옥", "children": ["이제희", "이제아"], "parents": []},
     {"ko": "이주옥", "vi": "Ngọc", "call": "chị Ngọc", "gender": "F", "spouse": "이종명", "children": ["이제희", "이제아"], "parents": []},
     {"ko": "이제희", "vi": "Thiên Vui", "call": "em Vui", "gender": "F", "spouse": None, "children": [], "parents": ["이종명", "이주옥"]},
-    {"ko": "이제아", "vi": "Thiên Nga", "call": "em Nga", "gender": "F", "spouse": None, "children": [], "parents": ["이종명", "이주옥"]},
+    # 이제아: 신권학교 과제 배정 제외
     {"ko": "최영주", "vi": "Ánh Châu", "call": "chị Châu", "gender": "F", "spouse": None, "children": [], "parents": []},
     {"ko": "한상현", "vi": "Huy", "call": "anh Huy", "gender": "M", "spouse": None, "children": [], "parents": []},
     {"ko": "한도희", "vi": "Đạo", "call": "anh Đạo", "gender": "M", "spouse": "서주연", "children": ["한정우"], "parents": []},
