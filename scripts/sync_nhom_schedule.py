@@ -32,12 +32,13 @@ def expected_row(week):
         return [x for x in (it.get('assignee'), it.get('assistant')) if x]
 
     new = {
-        'chairman': week.get('chairman'),
-        'opening_prayer': week.get('opening_prayer'),
-        'talk': items[1].get('speaker'),
-        'gems': items[2].get('speaker'),
-        'reading': items[3].get('assignee'),
-        'closing': week.get('closing_prayer'),
+        # an unassigned part is an empty string (the site would print "null" for null)
+        'chairman': week.get('chairman') or '',
+        'opening_prayer': week.get('opening_prayer') or '',
+        'talk': items[1].get('speaker') or '',
+        'gems': items[2].get('speaker') or '',
+        'reading': items[3].get('assignee') or '',
+        'closing': week.get('closing_prayer') or '',
     }
     for n in (4, 5, 6, 7):
         new['fs%d' % n] = people(items[n]) if n in items and items[n].get('section') == 2 else []
@@ -72,11 +73,10 @@ def main():
             print('skip special row', d, row['special'])
             continue
         for field, value in new.items():
-            if field.startswith('fs') or value:
-                if row.get(field) != value:
-                    print('%s  %-15s %s  ->  %s' % (d, field, row.get(field), value))
-                    row[field] = value
-                    changed += 1
+            if (row.get(field) or ([] if field.startswith('fs') else '')) != value:
+                print('%s  %-15s %s  ->  %s' % (d, field, row.get(field), value))
+                row[field] = value
+                changed += 1
     print('differences:', changed)
 
     if args.apply and changed:
