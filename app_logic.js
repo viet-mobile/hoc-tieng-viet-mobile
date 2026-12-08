@@ -8862,7 +8862,7 @@ function verifyDistribution(units, dist, pins) {
       itemHtml += '<div class="mwb-item-head">';
       itemHtml += '<span class="mwb-item-num">' + num + '.</span> ';
       itemHtml += '<div class="mwb-item-titles">';
-      itemHtml += '<div class="mwb-item-title-vi">' + escapeHtml(titleVi) +
+      itemHtml += '<div class="mwb-item-title-vi vn" lang="vi">' + escapeHtml(titleVi) +
         (titleVi ? ' <button type="button" class="speak-btn mwb-speak-btn" data-speak="' + escapeAttr(titleVi) + '" aria-label="' + TU("발음 듣기") + '">' + speakIcon() + '</button>' : '') +
         '</div>';
       if (titleKo) itemHtml += '<div class="mwb-item-title-ko">' + escapeHtml(titleKo) + '</div>';
@@ -8873,12 +8873,14 @@ function verifyDistribution(units, dist, pins) {
       if (maxParas > 0) {
         itemHtml += '<div class="mwb-item-details">';
         for (var pi = 0; pi < maxParas; pi++) {
-          var pKo = parasKo[pi] || "";
-          var pVi = parasVi[pi] || "";
+          // Zero-width characters (jw.org marks verse numbers with them) would break the scripture citation matching.
+          var pKo = String(parasKo[pi] || "").replace(/[\u200b\u200c\u200d\u2060\ufeff]/g, "");
+          var pVi = String(parasVi[pi] || "").replace(/[\u200b\u200c\u200d\u2060\ufeff]/g, "");
           itemHtml += '<div class="mwb-detail-row">';
-          if (pVi) itemHtml += '<div class="mwb-detail-vi">' + escapeHtml(pVi) +
+          // Scripture citations become touchable badges (mini popup: Vietnamese + target language, word touch for pronunciation / meaning).
+          if (pVi) itemHtml += '<div class="mwb-detail-vi vn" lang="vi">' + formatScriptureHtml(escapeHtml(pVi)) +
             ' <button type="button" class="speak-btn mwb-speak-btn" data-speak="' + escapeAttr(pVi) + '" aria-label="' + TU("발음 듣기") + '">' + speakIcon() + '</button></div>';
-          if (pKo) itemHtml += '<div class="mwb-detail-ko">' + escapeHtml(pKo) + '</div>';
+          if (pKo) itemHtml += '<div class="mwb-detail-ko">' + formatScriptureHtml(escapeHtml(pKo)) + '</div>';
           itemHtml += '</div>';
         }
         itemHtml += '</div>';
@@ -11470,7 +11472,7 @@ function verifyDistribution(units, dist, pins) {
   function parseScriptureRef(refStr) {
     if (!refStr || typeof refStr !== "string") return null;
     var s = refStr.trim().replace(/^[\(\[\{\s“"'\.,—]+|[\)\]\}\s“"'\.,—]+$/g, "");
-    var m = s.match(/^([123]\s+[^\d:]+|[^\d:]+)\s+(\d+)(?:\s*:\s*(.*))?$/);
+    var m = s.match(/^([123]\s*[^\d:]+|[^\d:]+)\s+(\d+)(?:\s*:\s*(.*))?$/);
     if (!m) return null;
     var bNameRaw = m[1].trim();
     var chNum = parseInt(m[2], 10);
@@ -13320,7 +13322,7 @@ function verifyDistribution(units, dist, pins) {
     var word = lyricWordAt(el, e.clientX, e.clientY);
     if (!word) return;
     var dict = vietWordDictionary(), key = lyricWordKey(word.text);
-    var isLyricOrScripture = !!(el.closest && el.closest(".lyric-vi, .scripture-vi, .verse-vi, .assembly-item-main, .assembly-q-main, .assembly-part-text, .assembly-theme-title, .assembly-item-sub.vn, .assembly-q-sub.vn"));
+    var isLyricOrScripture = !!(el.closest && el.closest(".lyric-vi, .scripture-vi, .verse-vi, .mwb-detail-vi, .mwb-item-title-vi, .assembly-item-main, .assembly-q-main, .assembly-part-text, .assembly-theme-title, .assembly-item-sub.vn, .assembly-q-sub.vn"));
     if (isLyricOrScripture || (dict && dict.meaning && dict.meaning[key])) {
       lyricWordShow(word);
     }
