@@ -34,6 +34,8 @@ LEADER_PARTS = ()                               # every vocabulary block is read
 
 EXPERIENCE, REENACT = "학생들 경험담 발표", "학생들 경험담 재연"
 STUDENT_ASSIGN, STUDENT_ASSIGN_MIN, STUDENT_ASSIGN_FROM_UNIT = "학생 과제 준비 및 연습", 15, 7   # from 2026-12-12 (unit 7) on
+DROP_FROM_UNIT_7 = {"성조연습, 연속성조"}
+EQUAL_SHARE_TARGETS = re.compile(r"^(?:베트남어 기초 핵심 문형|베트남어 B1/B2 문형|베트남어 어순|일상 생활 문장|랑제 )")
 ENCOURAGE_CO, ENCOURAGE_A, ENCOURAGE_B, ENCOURAGE_MIN = "순회감독자 격려사", "A 강사 격려사", "B 강사 격려사", 10
 LAST_SERVICE_MIN = 5                            # the last class: opening / closing song and prayer
 REHEARSAL, REHEARSAL_MIN = "파수대 집회 실연", 60      # the last class: one hour, no break
@@ -165,12 +167,15 @@ def rebuild(plan, unit):
     student_assign_class = (STUDENT_ASSIGN_FROM_UNIT <= unit < 16)
     vocab_class = (not last_class and not student_assign_class)
     structural = ("open", "close", "homework", "mingle", "break", "vocab", "slack", "wtvocab", "studentassign")
-    core, order, slack = {}, [], 0
+    core, order, slack, freed_h = {}, [], 0, 0
     for p in plan:
         if p[3] == "slack":
             slack += p[1]
             continue
         base = p[0].removesuffix(SUFFIX)
+        if student_assign_class and (base in DROP_FROM_UNIT_7 or p[3] == "mingle"):
+            freed_h += int(round(p[1] * 2))
+            continue
         if base == STUDENT_ASSIGN or p[3] in structural or (len(p) > 5 and p[5].get("kind")):
             continue
         if base not in core:
@@ -183,6 +188,7 @@ def rebuild(plan, unit):
         out.append([name, _num(int(round(minutes * 2))), owner_of(name, posture, meta, unit), reason_of(name, meta) or reason, posture] + ([meta] if meta else []))
 
     if vocab_class or student_assign_class:
+        target_pins = {}
         if vocab_class:
             blocks = [(RHYME_BLOCK if has_rhyme(unit, i) else OTHER_BLOCK) for i in range(5)]
             block_h = [int(2 * (b + WT_BLOCK)) for b in blocks]
@@ -192,10 +198,20 @@ def rebuild(plan, unit):
             blocks = []
             block_h = []
             sa_h = int(2 * STUDENT_ASSIGN_MIN)
-            content = int(2 * (120 - sum(FIXED_MIN.values()) - 2 * STUDENT_ASSIGN_MIN))
+            # Units 7–15 have no mingle (10 min), so fixed items are open(4) + close(4) + homework(5) + break(10) + student_assign(30) = 53 min
+            fixed_no_mingle = FIXED_MIN[OPEN] + FIXED_MIN[CLOSE] + FIXED_MIN[HOMEWORK] + FIXED_MIN[BREAK]
+            content = int(2 * (120 - fixed_no_mingle - 2 * STUDENT_ASSIGN_MIN))
             pre_fixed_h = sa_h
-        sizes = _apportion([2 * core[n][0] for n in order], content, 2, [_pinned(n) for n in order])   # half minutes, at least 1 min each
-        items = [[n, sz, core[n][1], core[n][2], _pinned(n)] for n, sz in zip(order, sizes)]
+            if freed_h:
+                targets = [n for n in order if EQUAL_SHARE_TARGETS.search(n)]
+                if targets:
+                    q, rem = divmod(freed_h, len(targets))
+                    for i, n in enumerate(targets):
+                        add_h = q + (1 if i < rem else 0)
+                        core[n][0] += add_h / 2
+                        target_pins[n] = int(round(core[n][0] * 2))
+        sizes = _apportion([int(round(2 * core[n][0])) for n in order], content, 2, [target_pins.get(n) or _pinned(n) for n in order])   # half minutes, at least 1 min each
+        items = [[n, sz, core[n][1], core[n][2], target_pins.get(n) or _pinned(n)] for n, sz in zip(order, sizes)]
         group_items = [it for it in items if it[3] == "move"]
         items = [it for it in items if it not in group_items]
         G = sum(it[1] for it in group_items)
@@ -264,7 +280,6 @@ def rebuild(plan, unit):
                 row(name, size / 2, reason, posture)
             row(STUDENT_ASSIGN, STUDENT_ASSIGN_MIN, "studentassign", "sit")
             row(BREAK, 10, "break", "rest")
-            row(MINGLE, 10, "mingle", "move")
             for name, size, reason, posture, _pin in group_items:
                 row(name, size / 2, reason, posture)
             for name, size, reason, posture, _pin in post:
@@ -349,6 +364,13 @@ CLASS_NOTE = {
 }
 
 
+STUDENT_ASSIGN_CLASS_NOTE = {
+    "ko": "수업은 정확히 50분 진행한 뒤 10분 쉬고, 이어서 60분을 합니다. 휴식 전 15분과 휴식 후 15분은 앉아서 조별 활동으로 학생 과제를 준비하고 연습합니다.",
+    "vi": "Dạy đúng 50 phút rồi nghỉ 10 phút, sau đó học tiếp 60 phút. 15 phút trước giờ nghỉ và 15 phút sau giờ nghỉ là hoạt động nhóm ngồi tại chỗ để chuẩn bị và tập luyện bài tập học viên.",
+    "en": "Teaching runs exactly 50 minutes, then a 10-minute break, then 60 more minutes. 15 minutes before the break and 15 minutes after the break are seated group activities to prepare and practice student assignments.",
+}
+
+
 LAST_CLASS_NOTE = {
     "ko": "이 회차는 파수대 집회 실연 60분 뒤 학생들의 경험담 발표와 재연을 하고, 순회감독자, A강사, B강사의 격려사(각 10분)로 마칩니다 (마치는 기도는 순회감독자). 휴식, 돌아다니며 하는 대화, 졸업, 과제 확인 안내는 없습니다.",
     "vi": "Buổi này diễn tập buổi họp Tháp Canh 60 phút, rồi học viên trình bày và tái hiện kinh nghiệm, kết thúc bằng lời khích lệ của giám thị vòng quanh, giảng viên A và B (mỗi người 10 phút; giám thị vòng quanh cầu nguyện kết thúc). Không nghỉ giải lao, không hoạt động đi lại trò chuyện, không lễ tốt nghiệp và không giao bài tập.",
@@ -365,7 +387,9 @@ def main():
     guide.setdefault("viText", {})[STUDENT_ASSIGN] = "Chuẩn bị và tập luyện bài tập học viên"
     for u in guide["units"]:
         u["timePlan"] = rebuild(u["timePlan"], u["unit"])
-        if u["unit"] == 16:
+        if STUDENT_ASSIGN_FROM_UNIT <= u["unit"] < 16:
+            u["classNote"] = STUDENT_ASSIGN_CLASS_NOTE
+        elif u["unit"] == 16:
             u["classNote"] = LAST_CLASS_NOTE
             guide.setdefault("viText", {}).update({EXPERIENCE: "Học viên trình bày kinh nghiệm", REENACT: "Học viên tái hiện kinh nghiệm", ENCOURAGE_CO: "Lời khích lệ của giám thị vòng quanh", ENCOURAGE_A: "Lời khích lệ của giảng viên A", ENCOURAGE_B: "Lời khích lệ của giảng viên B"})
         who = ASSISTANT_SUBSTITUTE.get(u["date"])

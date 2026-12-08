@@ -22,13 +22,18 @@ def verify(plan, unit):
                 seen_vocab_after = True
             (general if p[5]['kind'] == 'course-vocab' else wt).append((clock, p[1], p[5]['part'], p[2]))
         elif p[2] == 'group' and p[4] == 'move':
-            # a walk-around activity is one piece, directly after the walk-around practice, never cut by a vocabulary block
-            assert after_mingle and not seen_vocab_after and not p[0].endswith(' (이어서)'), p[0]
+            # a walk-around activity is one piece, directly after the break/mingle, never cut by a vocabulary block
+            if unit < 7:
+                assert after_mingle and not seen_vocab_after and not p[0].endswith(' (이어서)'), p[0]
+            else:
+                assert clock >= 60 and not p[0].endswith(' (이어서)'), p[0]
         clock += p[1]
     assert clock == 120
     assert not any(p[0].endswith(' (이어서)') for p in plan), 'every item is one piece'
     if 7 <= unit <= 15:
         assert not general and not wt, f'unit {unit} must have no vocabulary blocks'
+        assert not any(p[0] == '성조연습, 연속성조' for p in plan), f'unit {unit} must have no tone drill'
+        assert not any(p[3] == 'mingle' for p in plan), f'unit {unit} must have no mingle'
         sa = [(at, p) for at, p in zip([sum(x[1] for x in plan[:i]) for i in range(len(plan))], plan) if p[0] == '학생 과제 준비 및 연습']
         assert len(sa) == 2, f'unit {unit} must have two student assignment blocks'
         assert sa[0][0] < 50 < sa[1][0], f'unit {unit} student assignment blocks must be before and after break'

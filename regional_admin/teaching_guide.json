@@ -2305,13 +2305,6 @@
             "stand"
           ],
           [
-            "성조연습, 연속성조",
-            8,
-            "group",
-            "groupdrill",
-            "stand"
-          ],
-          [
             "베트남어 제공 연설 7",
             5,
             "B",
@@ -2320,7 +2313,7 @@
           ],
           [
             "범용언어 생성법을 통한 베트남어 문장 만들기",
-            15,
+            14.5,
             "A",
             "sentence",
             "sit"
@@ -2331,6 +2324,13 @@
             "B",
             "conversation",
             "stand"
+          ],
+          [
+            "베트남어로 일기쓰고 발표",
+            8.5,
+            "A",
+            "feedback",
+            "sit"
           ],
           [
             "학생 과제 준비 및 연습",
@@ -2347,29 +2347,15 @@
             "rest"
           ],
           [
-            "돌아다니며 상호 대화 실습 (오늘 배운 표현으로)",
-            10,
-            "group",
-            "mingle",
-            "move"
-          ],
-          [
-            "베트남어로 일기쓰고 발표",
-            8.5,
-            "A",
-            "feedback",
-            "sit"
-          ],
-          [
             "베트남어 기초 핵심 문형 (A1/A2) 1~3",
-            1,
+            5.5,
             "A",
             "grammar",
             "sit"
           ],
           [
             "베트남어 어순 단원 5~6",
-            1,
+            5.5,
             "A",
             "grammar",
             "sit"
@@ -2390,14 +2376,14 @@
           ],
           [
             "일상 생활 문장 73~84번",
-            1,
+            5.5,
             "B",
             "conversation",
             "stand"
           ],
           [
             "일반 문법 80~92번",
-            4.5,
+            5,
             "A",
             "grammar",
             "sit"
@@ -2411,7 +2397,7 @@
           ],
           [
             "랑제 4과: 겸손 (읽기 연습)",
-            1,
+            5.5,
             "A",
             "reading",
             "sit"
@@ -2440,7 +2426,12 @@
         ],
         "homeworkOnly": [
           "문장 생성기로 문장 만들기 연습"
-        ]
+        ],
+        "classNote": {
+          "ko": "수업은 정확히 50분 진행한 뒤 10분 쉬고, 이어서 60분을 합니다. 휴식 전 15분과 휴식 후 15분은 앉아서 조별 활동으로 학생 과제를 준비하고 연습합니다.",
+          "vi": "Dạy đúng 50 phút rồi nghỉ 10 phút, sau đó học tiếp 60 phút. 15 phút trước giờ nghỉ và 15 phút sau giờ nghỉ là hoạt động nhóm ngồi tại chỗ để chuẩn bị và tập luyện bài tập học viên.",
+          "en": "Teaching runs exactly 50 minutes, then a 10-minute break, then 60 more minutes. 15 minutes before the break and 15 minutes after the break are seated group activities to prepare and practice student assignments."
+        }
       },
       {
         "unit": 8,
@@ -2478,13 +2469,6 @@
             "stand"
           ],
           [
-            "성조연습, 연속성조",
-            8,
-            "group",
-            "groupdrill",
-            "stand"
-          ],
-          [
             "베트남어 제공 연설 8",
             5,
             "B",
@@ -2493,7 +2477,7 @@
           ],
           [
             "범용언어 생성법을 통한 베트남어 문장 만들기",
-            14.5,
+            13,
             "A",
             "sentence",
             "sit"
@@ -2504,6 +2488,20 @@
             "A",
             "conversation",
             "stand"
+          ],
+          [
+            "베트남어 기초 핵심 문형 (A1/A2) 4~6",
+            5,
+            "A",
+            "grammar",
+            "sit"
+          ],
+          [
+            "베트남어 어순 단원 7~8",
+            4.5,
+            "A",
+            "grammar",
+            "sit"
           ],
           [
             "학생 과제 준비 및 연습",
@@ -2520,27 +2518,6 @@
             "rest"
           ],
           [
-            "돌아다니며 상호 대화 실습 (오늘 배운 표현으로)",
-            10,
-            "group",
-            "mingle",
-            "move"
-          ],
-          [
-            "베트남어 기초 핵심 문형 (A1/A2) 4~6",
-            1,
-            "A",
-            "grammar",
-            "sit"
-          ],
-          [
-            "베트남어 어순 단원 7~8",
-            1,
-            "A",
-            "grammar",
-            "sit"
-          ],
-          [
             "일상 회화 16번",
             1,
             "B",
@@ -2549,7 +2526,7 @@
           ],
           [
             "이웃 사람과의 대화 3번",
-            6,
+            6.5,
             "B",
             "conversation",
             "stand"
@@ -2563,14 +2540,14 @@
           ],
           [
             "일상 생활 문장 85~96번",
-            1,
+            4.5,
             "B",
             "conversation",
             "stand"
           ],
           [
             "일반 문법 93~105번",
-            7.5,
+            8,
             "A",
             "grammar",
             "sit"
@@ -2584,21 +2561,21 @@
           ],
           [
             "행누 6과: 생명은 어떻게 시작되었습니까? (읽기 연습)",
-            3,
+            3.5,
             "A",
             "reading",
             "sit"
           ],
           [
             "랑제 5과: 존중심 (읽기 연습)",
-            1,
+            4.5,
             "A",
             "reading",
             "sit"
           ],
           [
             "랑제 6과: 담대함 (읽기 연습)",
-            1,
+            4.5,
             "A",
             "reading",
             "sit"
@@ -2624,7 +2601,12 @@
             "close",
             "stand"
           ]
-        ]
+        ],
+        "classNote": {
+          "ko": "수업은 정확히 50분 진행한 뒤 10분 쉬고, 이어서 60분을 합니다. 휴식 전 15분과 휴식 후 15분은 앉아서 조별 활동으로 학생 과제를 준비하고 연습합니다.",
+          "vi": "Dạy đúng 50 phút rồi nghỉ 10 phút, sau đó học tiếp 60 phút. 15 phút trước giờ nghỉ và 15 phút sau giờ nghỉ là hoạt động nhóm ngồi tại chỗ để chuẩn bị và tập luyện bài tập học viên.",
+          "en": "Teaching runs exactly 50 minutes, then a 10-minute break, then 60 more minutes. 15 minutes before the break and 15 minutes after the break are seated group activities to prepare and practice student assignments."
+        }
       },
       {
         "unit": 9,
@@ -2672,14 +2654,14 @@
           ],
           [
             "범용언어 생성법을 통한 베트남어 문장 만들기",
-            13.5,
+            12.5,
             "A",
             "sentence",
             "sit"
           ],
           [
             "베트남어 노래 (18번)",
-            9.5,
+            9,
             "B",
             "model",
             "stand"
@@ -2693,14 +2675,7 @@
           ],
           [
             "베트남어 기초 핵심 문형 (A1/A2) 7~9",
-            1,
-            "A",
-            "grammar",
-            "sit"
-          ],
-          [
-            "베트남어 어순 단원 9~10",
-            1,
+            3.5,
             "A",
             "grammar",
             "sit"
@@ -2720,11 +2695,11 @@
             "rest"
           ],
           [
-            "돌아다니며 상호 대화 실습 (오늘 배운 표현으로)",
-            10,
-            "group",
-            "mingle",
-            "move"
+            "베트남어 어순 단원 9~10",
+            3.5,
+            "A",
+            "grammar",
+            "sit"
           ],
           [
             "일상 회화 17번",
@@ -2735,7 +2710,7 @@
           ],
           [
             "이웃 사람과의 대화 4번",
-            6.5,
+            7,
             "B",
             "conversation",
             "stand"
@@ -2749,28 +2724,28 @@
           ],
           [
             "일상 생활 문장 97~108번",
-            1,
+            3.5,
             "B",
             "conversation",
             "stand"
           ],
           [
             "일반 문법 106~118번",
-            7.5,
+            8,
             "A",
             "grammar",
             "sit"
           ],
           [
             "행누 7과: 여호와는 어떤 분입니까? (읽기 연습)",
-            6.5,
+            7,
             "A",
             "reading",
             "sit"
           ],
           [
             "랑제 7과: 끈기 (읽기 연습)",
-            1,
+            3.5,
             "A",
             "reading",
             "sit"
@@ -2796,7 +2771,12 @@
             "close",
             "stand"
           ]
-        ]
+        ],
+        "classNote": {
+          "ko": "수업은 정확히 50분 진행한 뒤 10분 쉬고, 이어서 60분을 합니다. 휴식 전 15분과 휴식 후 15분은 앉아서 조별 활동으로 학생 과제를 준비하고 연습합니다.",
+          "vi": "Dạy đúng 50 phút rồi nghỉ 10 phút, sau đó học tiếp 60 phút. 15 phút trước giờ nghỉ và 15 phút sau giờ nghỉ là hoạt động nhóm ngồi tại chỗ để chuẩn bị và tập luyện bài tập học viên.",
+          "en": "Teaching runs exactly 50 minutes, then a 10-minute break, then 60 more minutes. 15 minutes before the break and 15 minutes after the break are seated group activities to prepare and practice student assignments."
+        }
       },
       {
         "unit": 10,
@@ -2890,13 +2870,6 @@
             "rest"
           ],
           [
-            "돌아다니며 상호 대화 실습 (오늘 배운 표현으로)",
-            10,
-            "group",
-            "mingle",
-            "move"
-          ],
-          [
             "연결사",
             7,
             "A",
@@ -2905,14 +2878,14 @@
           ],
           [
             "베트남어 기초 핵심 문형 (A1/A2) 10~12",
-            1,
+            3,
             "A",
             "grammar",
             "sit"
           ],
           [
             "베트남어 어순 단원 11~12",
-            1,
+            3,
             "A",
             "grammar",
             "sit"
@@ -2926,7 +2899,7 @@
           ],
           [
             "일상 생활 문장 109~120번",
-            2.5,
+            4.5,
             "B",
             "conversation",
             "stand"
@@ -2954,14 +2927,14 @@
           ],
           [
             "랑제 8과: 참을성 (읽기 연습)",
-            1,
+            3,
             "A",
             "reading",
             "sit"
           ],
           [
             "랑제 9과: 감정 이입 (읽기 연습)",
-            1,
+            3,
             "A",
             "reading",
             "sit"
@@ -2987,7 +2960,12 @@
             "close",
             "stand"
           ]
-        ]
+        ],
+        "classNote": {
+          "ko": "수업은 정확히 50분 진행한 뒤 10분 쉬고, 이어서 60분을 합니다. 휴식 전 15분과 휴식 후 15분은 앉아서 조별 활동으로 학생 과제를 준비하고 연습합니다.",
+          "vi": "Dạy đúng 50 phút rồi nghỉ 10 phút, sau đó học tiếp 60 phút. 15 phút trước giờ nghỉ và 15 phút sau giờ nghỉ là hoạt động nhóm ngồi tại chỗ để chuẩn bị và tập luyện bài tập học viên.",
+          "en": "Teaching runs exactly 50 minutes, then a 10-minute break, then 60 more minutes. 15 minutes before the break and 15 minutes after the break are seated group activities to prepare and practice student assignments."
+        }
       },
       {
         "unit": 11,
@@ -3035,35 +3013,28 @@
           ],
           [
             "범용언어 생성법을 통한 베트남어 문장 만들기",
-            6.5,
+            6,
             "A",
             "sentence",
             "sit"
           ],
           [
             "집회 사회 표현 연습 (형제)",
-            8,
+            7.5,
             "A",
             "rehearsal",
             "stand"
           ],
           [
             "파수대 발표 준비 (형제, 자매)",
-            9.5,
+            9,
             "A",
             "rehearsal",
             "sit"
           ],
           [
             "베트남어 기초 핵심 문형 (A1/A2) 13~15",
-            1,
-            "A",
-            "grammar",
-            "sit"
-          ],
-          [
-            "베트남어 어순 단원 13~14",
-            1,
+            3.5,
             "A",
             "grammar",
             "sit"
@@ -3083,11 +3054,11 @@
             "rest"
           ],
           [
-            "돌아다니며 상호 대화 실습 (오늘 배운 표현으로)",
-            10,
-            "group",
-            "mingle",
-            "move"
+            "베트남어 어순 단원 13~14",
+            3.5,
+            "A",
+            "grammar",
+            "sit"
           ],
           [
             "일상 회화 19번",
@@ -3098,7 +3069,7 @@
           ],
           [
             "이웃 사람과의 대화 6번",
-            6.5,
+            7,
             "B",
             "conversation",
             "stand"
@@ -3112,28 +3083,28 @@
           ],
           [
             "일상 생활 문장 121~132번",
-            1,
+            3.5,
             "B",
             "conversation",
             "stand"
           ],
           [
             "일반 문법 132~144번",
-            7.5,
+            8,
             "A",
             "grammar",
             "sit"
           ],
           [
             "행누 10과: 여호와의 증인의 모임에 참석하면 어떤 유익이 있습니까? (읽기 연습)",
-            6,
+            6.5,
             "A",
             "reading",
             "sit"
           ],
           [
             "랑제 10과: 열의 (읽기 연습)",
-            1,
+            3.5,
             "A",
             "reading",
             "sit"
@@ -3162,7 +3133,12 @@
         ],
         "homeworkOnly": [
           "제공 연설 1,2,3,4 복습"
-        ]
+        ],
+        "classNote": {
+          "ko": "수업은 정확히 50분 진행한 뒤 10분 쉬고, 이어서 60분을 합니다. 휴식 전 15분과 휴식 후 15분은 앉아서 조별 활동으로 학생 과제를 준비하고 연습합니다.",
+          "vi": "Dạy đúng 50 phút rồi nghỉ 10 phút, sau đó học tiếp 60 phút. 15 phút trước giờ nghỉ và 15 phút sau giờ nghỉ là hoạt động nhóm ngồi tại chỗ để chuẩn bị và tập luyện bài tập học viên.",
+          "en": "Teaching runs exactly 50 minutes, then a 10-minute break, then 60 more minutes. 15 minutes before the break and 15 minutes after the break are seated group activities to prepare and practice student assignments."
+        }
       },
       {
         "unit": 12,
@@ -3249,22 +3225,15 @@
             "rest"
           ],
           [
-            "돌아다니며 상호 대화 실습 (오늘 배운 표현으로)",
-            10,
-            "group",
-            "mingle",
-            "move"
-          ],
-          [
             "베트남어 기초 핵심 문형 (A1/A2) 16~17",
-            1,
+            3.5,
             "A",
             "grammar",
             "sit"
           ],
           [
             "베트남어 어순 단원 15~16",
-            1,
+            3.5,
             "A",
             "grammar",
             "sit"
@@ -3285,7 +3254,7 @@
           ],
           [
             "일상 생활 문장 133~144번",
-            1,
+            3.5,
             "B",
             "conversation",
             "stand"
@@ -3306,7 +3275,7 @@
           ],
           [
             "랑제 11과: 간단명료하게 가르치기 (읽기 연습)",
-            1,
+            3.5,
             "A",
             "reading",
             "sit"
@@ -3332,7 +3301,12 @@
             "close",
             "stand"
           ]
-        ]
+        ],
+        "classNote": {
+          "ko": "수업은 정확히 50분 진행한 뒤 10분 쉬고, 이어서 60분을 합니다. 휴식 전 15분과 휴식 후 15분은 앉아서 조별 활동으로 학생 과제를 준비하고 연습합니다.",
+          "vi": "Dạy đúng 50 phút rồi nghỉ 10 phút, sau đó học tiếp 60 phút. 15 phút trước giờ nghỉ và 15 phút sau giờ nghỉ là hoạt động nhóm ngồi tại chỗ để chuẩn bị và tập luyện bài tập học viên.",
+          "en": "Teaching runs exactly 50 minutes, then a 10-minute break, then 60 more minutes. 15 minutes before the break and 15 minutes after the break are seated group activities to prepare and practice student assignments."
+        }
       },
       {
         "unit": 13,
@@ -3388,24 +3362,17 @@
           ],
           [
             "베트남어 어순 단원 17~18",
-            1,
+            3.5,
             "A",
             "grammar",
             "sit"
           ],
           [
             "베트남어 집회 리허설",
-            17,
+            17.5,
             "A",
             "rehearsal",
             "stand"
-          ],
-          [
-            "베트남어 B1/B2 문형 1~5 (A–Z 문법 사전)",
-            3,
-            "A",
-            "grammar",
-            "sit"
           ],
           [
             "학생 과제 준비 및 연습",
@@ -3422,11 +3389,11 @@
             "rest"
           ],
           [
-            "돌아다니며 상호 대화 실습 (오늘 배운 표현으로)",
-            10,
-            "group",
-            "mingle",
-            "move"
+            "베트남어 B1/B2 문형 1~5 (A–Z 문법 사전)",
+            5.5,
+            "A",
+            "grammar",
+            "sit"
           ],
           [
             "일상 회화 21번",
@@ -3451,14 +3418,14 @@
           ],
           [
             "일상 생활 문장 145~156번",
-            1,
+            3.5,
             "B",
             "conversation",
             "stand"
           ],
           [
             "일반 문법 158~170번",
-            8,
+            7.5,
             "A",
             "grammar",
             "sit"
@@ -3472,7 +3439,7 @@
           ],
           [
             "랑제 12과: 용기 (읽기 연습)",
-            1,
+            3.5,
             "A",
             "reading",
             "sit"
@@ -3498,7 +3465,12 @@
             "close",
             "stand"
           ]
-        ]
+        ],
+        "classNote": {
+          "ko": "수업은 정확히 50분 진행한 뒤 10분 쉬고, 이어서 60분을 합니다. 휴식 전 15분과 휴식 후 15분은 앉아서 조별 활동으로 학생 과제를 준비하고 연습합니다.",
+          "vi": "Dạy đúng 50 phút rồi nghỉ 10 phút, sau đó học tiếp 60 phút. 15 phút trước giờ nghỉ và 15 phút sau giờ nghỉ là hoạt động nhóm ngồi tại chỗ để chuẩn bị và tập luyện bài tập học viên.",
+          "en": "Teaching runs exactly 50 minutes, then a 10-minute break, then 60 more minutes. 15 minutes before the break and 15 minutes after the break are seated group activities to prepare and practice student assignments."
+        }
       },
       {
         "unit": 14,
@@ -3539,49 +3511,35 @@
           ],
           [
             "제공 연설 9,10,11 복습",
-            4,
+            3.5,
             "B",
             "model",
             "stand"
           ],
           [
             "졸업식 준비 (임명)",
-            11,
+            10.5,
             "A",
             "ceremony",
             "stand"
           ],
           [
             "베트남어 어순 단원 19~20",
-            1,
+            3.5,
             "A",
             "grammar",
             "sit"
           ],
           [
             "베트남어 B1/B2 문형 6~10 (A–Z 문법 사전)",
-            2.5,
+            5,
             "A",
             "grammar",
             "sit"
           ],
           [
             "이웃 사람과의 대화 9번",
-            9,
-            "B",
-            "conversation",
-            "stand"
-          ],
-          [
-            "문화 15번",
-            1,
-            "A",
-            "culture",
-            "sit"
-          ],
-          [
-            "일상 생활 문장 157~168번",
-            2.5,
+            8.5,
             "B",
             "conversation",
             "stand"
@@ -3601,13 +3559,6 @@
             "rest"
           ],
           [
-            "돌아다니며 상호 대화 실습 (오늘 배운 표현으로)",
-            10,
-            "group",
-            "mingle",
-            "move"
-          ],
-          [
             "베트남어 끝말잇기",
             10,
             "group",
@@ -3615,8 +3566,22 @@
             "move"
           ],
           [
+            "문화 15번",
+            1,
+            "A",
+            "culture",
+            "sit"
+          ],
+          [
+            "일상 생활 문장 157~168번",
+            5,
+            "B",
+            "conversation",
+            "stand"
+          ],
+          [
             "일반 문법 171~183번",
-            8.5,
+            10,
             "A",
             "grammar",
             "sit"
@@ -3630,7 +3595,7 @@
           ],
           [
             "랑제 부록 가: 우리가 사람들에게 알려 주고 싶은 진리 (읽기 연습)",
-            5,
+            7.5,
             "A",
             "reading",
             "sit"
@@ -3656,7 +3621,12 @@
             "close",
             "stand"
           ]
-        ]
+        ],
+        "classNote": {
+          "ko": "수업은 정확히 50분 진행한 뒤 10분 쉬고, 이어서 60분을 합니다. 휴식 전 15분과 휴식 후 15분은 앉아서 조별 활동으로 학생 과제를 준비하고 연습합니다.",
+          "vi": "Dạy đúng 50 phút rồi nghỉ 10 phút, sau đó học tiếp 60 phút. 15 phút trước giờ nghỉ và 15 phút sau giờ nghỉ là hoạt động nhóm ngồi tại chỗ để chuẩn bị và tập luyện bài tập học viên.",
+          "en": "Teaching runs exactly 50 minutes, then a 10-minute break, then 60 more minutes. 15 minutes before the break and 15 minutes after the break are seated group activities to prepare and practice student assignments."
+        }
       },
       {
         "unit": 15,
@@ -3710,24 +3680,17 @@
           ],
           [
             "행누 1과로 성서 연구 사회 실습",
-            10,
+            10.5,
             "A",
             "rehearsal",
             "sit"
           ],
           [
             "파수대 집회 실연 리허설 (사회, 낭독, 발표)",
-            15,
+            15.5,
             "A",
             "rehearsal",
             "stand"
-          ],
-          [
-            "베트남어 B1/B2 문형 11~15 (A–Z 문법 사전)",
-            1,
-            "A",
-            "grammar",
-            "sit"
           ],
           [
             "학생 과제 준비 및 연습",
@@ -3744,13 +3707,6 @@
             "rest"
           ],
           [
-            "돌아다니며 상호 대화 실습 (오늘 배운 표현으로)",
-            10,
-            "group",
-            "mingle",
-            "move"
-          ],
-          [
             "배운 어휘 전체 복습 게임",
             5.5,
             "group",
@@ -3758,8 +3714,15 @@
             "move"
           ],
           [
+            "베트남어 B1/B2 문형 11~15 (A–Z 문법 사전)",
+            6,
+            "A",
+            "grammar",
+            "sit"
+          ],
+          [
             "이웃 사람과의 대화 10번",
-            8.5,
+            8,
             "B",
             "conversation",
             "stand"
@@ -3773,14 +3736,14 @@
           ],
           [
             "일상 생활 문장 169~179번",
-            1,
+            6,
             "B",
             "conversation",
             "stand"
           ],
           [
             "일반 문법 184~196번",
-            10,
+            9.5,
             "A",
             "grammar",
             "sit"
@@ -3814,7 +3777,12 @@
           "문화 17번",
           "일상 생활 문장 180~190번",
           "제공 연설 전체 복습"
-        ]
+        ],
+        "classNote": {
+          "ko": "수업은 정확히 50분 진행한 뒤 10분 쉬고, 이어서 60분을 합니다. 휴식 전 15분과 휴식 후 15분은 앉아서 조별 활동으로 학생 과제를 준비하고 연습합니다.",
+          "vi": "Dạy đúng 50 phút rồi nghỉ 10 phút, sau đó học tiếp 60 phút. 15 phút trước giờ nghỉ và 15 phút sau giờ nghỉ là hoạt động nhóm ngồi tại chỗ để chuẩn bị và tập luyện bài tập học viên.",
+          "en": "Teaching runs exactly 50 minutes, then a 10-minute break, then 60 more minutes. 15 minutes before the break and 15 minutes after the break are seated group activities to prepare and practice student assignments."
+        }
       },
       {
         "unit": 16,
