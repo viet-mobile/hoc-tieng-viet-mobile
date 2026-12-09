@@ -8987,7 +8987,8 @@ function verifyDistribution(units, dist, pins) {
         TU("노래") + ' ' + midSong + '</span> <span class="mwb-song-vi">(Bài hát ' + midSong + ')</span>' +
         '</div>';
     }
-    livingHtml = livingPrefix + livingHtml;
+    // The middle song comes right after the last student part of [야외 봉사에 힘쓰십시오] (after the speaker / student slot), before [그리스도인 생활].
+    ministryHtml += livingPrefix;
 
     if (closeSong) {
       livingHtml += '<div class="mwb-song-row mwb-close-song">' +

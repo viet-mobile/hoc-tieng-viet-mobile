@@ -4801,13 +4801,13 @@
  },
  {
   "kr": {
-   "ko": "밀다",
-   "zh": "推",
-   "en": "push",
-   "ja": "押す",
-   "de": "stellen, legen, lassen",
-   "fr": "poser, mettre, laisser",
-   "pl": "kłaść, stawiać, zostawiać"
+   "ko": "~하기 위해; 두다, 놓다",
+   "zh": "為了；放置",
+   "en": "in order to; to put, to leave",
+   "ja": "〜するために；置く",
+   "de": "um … zu; stellen, legen, lassen",
+   "fr": "pour, afin de; poser, laisser",
+   "pl": "aby, żeby; kłaść, zostawiać"
   },
   "vi": "để"
  },
