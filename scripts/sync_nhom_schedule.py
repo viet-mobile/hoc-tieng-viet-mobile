@@ -48,8 +48,14 @@ def expected_row(week):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--apply', action='store_true')
+    ap.add_argument('--force', action='store_true', help='write even though the nhom schedule is maintained by hand (see the warning)')
     ap.add_argument('--from', dest='from_date', default=datetime.date.today().isoformat())
     args = ap.parse_args()
+    if args.apply and not args.force:
+        # 2026-12-13: nhom.tieng.viet.mobile/jeonju is edited by hand now (Saturday dates, December removed, chairman / prayers / talks
+        # removed, rows removed or swapped on request). This script matches rows by the Tuesday of each workbook week and would
+        # re-create or overwrite them.
+        sys.exit('The nhom schedule is maintained by hand since 2026-12-13; edit assets/js/schedule-data.js directly (or pass --force).')
 
     raw = open(TARGET, 'rb').read().decode('utf-8')
     crlf = '\r\n' in raw
