@@ -479,6 +479,8 @@
     "보기": {"vi": "Lựa chọn", "cs": "Čtení", "zh_cn": "阅读", "zh": "閱讀", "en": "Reading", "fr": "Voir", "de": "Ansehen", "hu": "Olvasás", "id": "Pilihan", "ja": "読解", "pl": "Podgląd"},
     "듣기": {"vi": "Nghe", "cs": "Poslech", "zh_cn": "听力", "zh": "聽力", "en": "Listening", "fr": "Écoute", "de": "Hören", "hu": "Hallgatás", "id": "Mendengarkan", "ja": "聞き取り", "pl": "Słuchanie"},
     "어순 배열": {"vi": "Sắp xếp từ", "cs": "Slovosled", "zh_cn": "排列语序", "zh": "排列語序", "en": "Word Order", "fr": "Ordre des mots", "de": "Wortstellung", "hu": "Szórend", "id": "Susun Urutan Kata", "ja": "語順並べ替え", "pl": "Szyk wyrazów"},
+    "빈칸 채우기": {"vi": "Điền chỗ trống", "cs": "Doplň mezeru", "zh_cn": "填空", "zh": "填空", "en": "Fill in the blanks", "fr": "Compléter les trous", "de": "Lückentext", "hu": "Hiányzó szavak", "id": "Isi bagian kosong", "ja": "穴埋め", "pl": "Uzupełnij luki"},
+    "빈칸에 들어갈 단어를 차례로 고르세요": {"vi": "Chọn lần lượt từ điền vào chỗ trống", "cs": "Vyberte postupně slova do mezer", "zh_cn": "请依次选择填入空白处的词", "zh": "請依序選擇填入空白處的詞", "en": "Choose the words for the blanks in order", "fr": "Choisissez dans l’ordre les mots des trous", "de": "Wähle nacheinander die Wörter für die Lücken", "hu": "Válassza ki sorban a hiányzó szavakat", "id": "Pilih kata untuk bagian kosong secara berurutan", "ja": "空欄に入る言葉を順に選んでください", "pl": "Wybierz po kolei słowa do luk"},
     "받아쓰기": {"vi": "Chính tả", "cs": "Diktát", "zh_cn": "听写", "zh": "聽寫", "en": "Dictation", "fr": "Dictée", "de": "Diktat", "hu": "Diktálás", "id": "Dikte", "ja": "書き取り", "pl": "Dyktando"},
     "언어 선택 / 選擇語言 / Language": {"vi": "Chọn ngôn ngữ / 選擇語言 / Language", "cs": "Výběr jazyka / Language", "zh_cn": "언어 선택 / 选择语言 / Language", "zh": "언어 선택 / 選擇語言 / Language", "en": "언어 선택 / 選擇語言 / Language", "fr": "언어 선택 / 選擇語言 / Language / Sprachauswahl / Choix de langue", "de": "언어 선택 / 選擇語言 / Language / Sprachauswahl", "hu": "Nyelvválasztás / Language", "id": "Pilih Bahasa / Language", "ja": "언어 선택 / 選擇語言 / Language", "pl": "언어 선택 / 選擇語言 / Language / Sprachauswahl / Choix de langue / Wybór języka"},
     "주요 메뉴": {"vi": "Menu chính", "cs": "Hlavní menu", "zh_cn": "主要选单", "zh": "主要選單", "en": "Main Menu", "fr": "Menu principal", "de": "Hauptmenü", "hu": "Főmenü", "id": "Menu Utama", "ja": "メインメニュー", "pl": "Główne menu"},
@@ -13998,7 +14000,7 @@ function verifyDistribution(units, dist, pins) {
     //                         has one, is only shown as a hint (어순 배열, 받아쓰기)
     //   TRANSLATION_REQUIRED  the meaning in the current UI language is the question or the answer
     //                         (플래시카드, 보기, 듣기), so items without one are not asked
-    var REVIEW_MODE_NEEDS = { flash: "TRANSLATION_REQUIRED", look: "TRANSLATION_REQUIRED", mcq: "TRANSLATION_REQUIRED", order: "TARGET_ONLY", type: "TARGET_ONLY" };
+    var REVIEW_MODE_NEEDS = { cloze: "TARGET_ONLY", flash: "TRANSLATION_REQUIRED", look: "TRANSLATION_REQUIRED", mcq: "TRANSLATION_REQUIRED", order: "TARGET_ONLY", type: "TARGET_ONLY" };
     function hasMeaning(item) { return !!(item && item.kr && String(item.kr).trim()); }
     function poolForMode(pool, mode) {
       return REVIEW_MODE_NEEDS[mode] === "TARGET_ONLY" ? pool : pool.filter(hasMeaning);
@@ -14697,6 +14699,7 @@ function verifyDistribution(units, dist, pins) {
       if (studyState.mode === "look") return revealLook;
       if (studyState.mode === "mcq") return revealMcq;
       if (studyState.mode === "order") return revealOrder;
+      if (studyState.mode === "cloze") return revealCloze;
       return revealType;
     }
     var autoAdvRoot = document.getElementById("study-auto-row");
@@ -14794,6 +14797,7 @@ function verifyDistribution(units, dist, pins) {
       else if (studyState.mode === "look") nextBtn = document.getElementById("look-next");
       else if (studyState.mode === "mcq") nextBtn = document.getElementById("mcq-next");
       else if (studyState.mode === "order") nextBtn = document.getElementById("order-skip");
+      else if (studyState.mode === "cloze") nextBtn = document.getElementById("cloze-next");
       if (nextBtn) {
         e.preventDefault();
         nextBtn.click();
@@ -15035,7 +15039,8 @@ function verifyDistribution(units, dist, pins) {
       renderReviewScopes(key, scope);
       // 문법·대화·문장 복습은 기본 학습 모드를 "어순 배열"로 시작하되, 같은 카테고리 내 범위 전환 시에는 현재 모드를 유지한다.
       var modeToKeep = (prevKey === key && studyState.mode) ? studyState.mode : ((key === "grammar" || key === "wizard" || key === "sentence") ? "order" : "flash");
-      modeTabsEl.querySelectorAll(".study-mode-btn").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.mode === modeToKeep ? "true" : "false"); });
+      if (modeToKeep === "cloze" && key !== "song") modeToKeep = "flash";
+      modeTabsEl.querySelectorAll(".study-mode-btn").forEach(function (b) { if (b.dataset.mode === "cloze") b.style.display = key === "song" ? "" : "none"; b.setAttribute("aria-selected", b.dataset.mode === modeToKeep ? "true" : "false"); });
       studyState.mode = modeToKeep;
       renderAutoAdvanceControls();   // 정답 시 다음 문제 is shown for every mode but the flashcard
       startMode();
@@ -15143,6 +15148,7 @@ function verifyDistribution(units, dist, pins) {
       else if (studyState.mode === "look") startLook();
       else if (studyState.mode === "mcq") startMcq();
       else if (studyState.mode === "order") startOrder();
+      else if (studyState.mode === "cloze") startCloze();
       else startType();
     }
 
@@ -15504,6 +15510,125 @@ function verifyDistribution(units, dist, pins) {
       // comment in answerMcq() above.
       if (isCorrect && (autoAdvanceEnabled || autoNextOnCorrect)) speakThenAdvance(item.kr, false, nextLook);
       else if (!isMuted("meaning")) speakMeaning(item.kr);
+    }
+
+
+    /* ---------- song lyric cloze (빈칸 채우기, [노래] only): blank some words of a lyric line, pick the missing words ---------- */
+    var CLOZE_LANG = { zh_cn: "zh-CN", zh: "zh-TW", ja: "ja", ko: "ko", vi: "vi" };
+    function clozeSplit(text) {
+      var ws = String(text || "").trim().split(/\s+/).filter(Boolean);
+      var sep = " ";
+      if (ws.length < 3 && typeof Intl !== "undefined" && Intl.Segmenter) {
+        try {
+          var seg = new Intl.Segmenter(CLOZE_LANG[currentLang] || currentLang || "vi", { granularity: "word" });
+          var parts = [];
+          Array.prototype.forEach.call(seg.segment(String(text)), function (x) { if (x.isWordLike) parts.push(x.segment); });
+          if (parts.length > ws.length) { ws = parts; sep = ""; }
+        } catch (e) { /* keep whitespace split */ }
+      }
+      return { toks: ws, sep: sep };
+    }
+    function clozeParts(tok) {
+      var m = /^([^\p{L}\p{N}]*)([\s\S]*?)([^\p{L}\p{N}]*)$/u.exec(tok);
+      return m ? { pre: m[1], core: m[2], post: m[3] } : { pre: "", core: tok, post: "" };
+    }
+    function startCloze() { nextCloze(); }
+    function nextCloze() {
+      stopAllSpeech();
+      clearAutoAdvanceTimer();
+      var pool = modePool().filter(function (p) { return clozeSplit(p.vi).toks.length >= 3; });
+      if (!pool.length) { bodyEl.innerHTML = '<div class="study-empty">' + TU("이 탭에는 아직 복습할 자료가 없어요.") + '</div>'; return; }
+      var item = pickRandomDistinctFromCurrent(pool);
+      studyState.current = item;
+      var sp = clozeSplit(item.vi);
+      var parts = sp.toks.map(clozeParts);
+      var cand = [];
+      parts.forEach(function (pt, i) { if (pt.core && /[\p{L}\p{N}]/u.test(pt.core)) cand.push(i); });
+      var want = Math.max(1, Math.min(4, Math.round(cand.length * 0.3)));
+      var blanks = shuffle(cand).slice(0, want).sort(function (a, b) { return a - b; });
+      var answers = blanks.map(function (i) { return parts[i].core; });
+      var used = {};
+      answers.forEach(function (a) { used[a.toLowerCase()] = 1; });
+      var others = {};
+      pool.forEach(function (p) { if (p !== item) clozeSplit(p.vi).toks.forEach(function (t) { var c = clozeParts(t).core; if (c && /[\p{L}\p{N}]/u.test(c) && !used[c.toLowerCase()]) others[c.toLowerCase()] = c; }); });
+      var avg = answers.reduce(function (n, a) { return n + a.length; }, 0) / answers.length;
+      var dist = shuffle(Object.keys(others).map(function (k) { return others[k]; }))
+        .sort(function (a, b) { return Math.abs(a.length - avg) - Math.abs(b.length - avg) + (Math.random() - 0.5) * 3; })
+        .slice(0, Math.max(3, 6 - answers.length));
+      studyState.cloze = { parts: parts, sep: sp.sep, blanks: blanks, answers: answers, filled: 0, mistakes: 0, done: false,
+        choices: shuffle(answers.map(function (a, i) { return { w: a, id: "a" + i, used: false }; }).concat(dist.map(function (w, i) { return { w: w, id: "d" + i, used: false }; }))) };
+      renderCloze();
+    }
+    function clozeLineHtml(done) {
+      var c = studyState.cloze;
+      var out = [];
+      c.parts.forEach(function (pt, i) {
+        var bi = c.blanks.indexOf(i);
+        if (bi < 0) { out.push(escapeHtml(pt.pre + pt.core + pt.post)); return; }
+        var filled = bi < c.filled || done;
+        out.push(escapeHtml(pt.pre) + '<span class="cloze-slot' + (filled ? ' filled' : (bi === c.filled ? ' active' : '')) + '" style="display:inline-block;min-width:' + (filled ? 0 : 3) + 'em;border-bottom:2px solid currentColor;padding:0 .25em;text-align:center;' + (filled ? 'font-weight:700;color:var(--accent,#2a7)' : '') + '">' + (filled ? escapeHtml(pt.core) : '&nbsp;') + '</span>' + escapeHtml(pt.post));
+      });
+      return out.join(c.sep);
+    }
+    function renderCloze() {
+      var item = studyState.current, c = studyState.cloze;
+      var html = '<div class="study-score">' + studyState.score.correct + ' / ' + studyState.score.total + ' ' + TU("맞음") + '</div>';
+      html += '<div class="study-order-prompt"><div class="study-look-word vn" id="cloze-line" style="line-height:2.1">' + clozeLineHtml(false) + '</div>' +
+        '<div class="study-mcq-btn-row"><button class="speak-btn" id="cloze-listen" aria-label="' + TU("발음 듣기") + '">' + speakIcon() + '</button></div>' +
+        '<div class="study-mcq-note">' + TU("빈칸에 들어갈 단어를 차례로 고르세요") + '</div></div>';
+      html += '<div class="study-mcq-choices" id="cloze-choices"></div><div id="cloze-feedback"></div>';
+      html += '<div class="study-action-row"><button class="foot-btn primary" id="cloze-next">' + TU("다음 문제 →") + '</button></div>';
+      bodyEl.innerHTML = html;
+      var box = document.getElementById("cloze-choices");
+      c.choices.forEach(function (ch) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "study-mcq-choice vn"; b.textContent = ch.w;
+        b.addEventListener("click", function () { answerCloze(ch, b); });
+        box.appendChild(b);
+      });
+      document.getElementById("cloze-listen").addEventListener("click", function () { speak(item.vi); });
+      document.getElementById("cloze-next").addEventListener("click", nextCloze);
+    }
+    function answerCloze(ch, btn) {
+      var c = studyState.cloze;
+      if (c.done || ch.used) return;
+      var want = c.answers[c.filled];
+      if (ch.w.toLowerCase() === want.toLowerCase()) {
+        ch.used = true; btn.disabled = true; btn.style.visibility = "hidden";
+        c.filled++;
+        document.getElementById("cloze-line").innerHTML = clozeLineHtml(false);
+        if (c.filled >= c.answers.length) finishCloze(c.mistakes === 0);
+      } else {
+        c.mistakes++;
+        btn.setAttribute("data-state", "wrong");
+        setTimeout(function () { btn.removeAttribute("data-state"); }, 600);
+      }
+    }
+    function finishCloze(ok) {
+      var item = studyState.current, c = studyState.cloze;
+      c.done = true;
+      studyState.score.total++;
+      if (ok) studyState.score.correct++;
+      var lineEl = document.getElementById("cloze-line");
+      if (lineEl) lineEl.innerHTML = clozeLineHtml(true);
+      var scoreEl = document.querySelector(".study-score");
+      if (scoreEl) scoreEl.textContent = studyState.score.correct + " / " + studyState.score.total + " " + TU("맞음");
+      var fb = document.getElementById("cloze-feedback");
+      var meaning = item.kr || item.meaning;
+      if (fb && meaning) fb.innerHTML = '<div class="study-meaning-sub"><span class="lyric-meaning-badge">' + TU("의미") + '</span> ' + escapeHtml(meaning) + '</div>';
+      if (ok && (autoAdvanceEnabled || autoNextOnCorrect)) speakThenAdvance(item.vi, true, nextCloze);
+      else speak(item.vi);
+    }
+    function revealCloze() {
+      var item = studyState.current, c = studyState.cloze;
+      if (!item || !c || c.done) return;
+      c.done = true;
+      var lineEl = document.getElementById("cloze-line");
+      if (lineEl) lineEl.innerHTML = clozeLineHtml(true);
+      studyState.score.total++;
+      var scoreEl = document.querySelector(".study-score");
+      if (scoreEl) scoreEl.textContent = studyState.score.correct + " / " + studyState.score.total + " " + TU("맞음");
+      speakThenAdvance(item.vi, true, nextCloze);
     }
 
     /* ---------- word-order arrangement ---------- */
