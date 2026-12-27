@@ -1094,7 +1094,15 @@ KINGDOM_SONGS = [
                                                                             'ja': '天の王国が永遠の祝福をもたらしてくれます。'}}]
              ]}]
 
-PRAYER_TEMPLATE = {'lines': [{'kr': {'de': 'Lieber Vater Jehova,',
+PRAYER_TEMPLATE = {'lines': [{'kr': {'de': 'Lieber Vater Jehova,', 'en': 'Dear Father Jehovah,', 'fr': 'Cher Père Jéhovah,', 'ja': '天の父エホバ、', 'ko': '여호와 아버지께', 'pl': 'Drogi Ojcze Jehowo,', 'zh': '親愛的天父耶和華，'}, 'vi': 'Lạy Cha Giê-hô-va,'},
+{'kr': {'de': 'Danke, dass du uns hilfst, zusammenzukommen, um Vietnamesisch zu lernen.', 'en': 'Thank you for helping us gather to learn Vietnamese.', 'fr': 'Merci de nous aider à nous réunir pour apprendre le vietnamien.', 'ja': '私たちが集まってベトナム語を学べるよう助けてくださり、ありがとうございます。', 'ko': '저희가 모여서 베트남어를 배우도록 도와 주셔서 감사합니다.', 'pl': 'Dziękujemy, że pomagasz nam spotykać się, aby uczyć się wietnamskiego.', 'zh': '感謝祢幫助我們聚在一起學習越南語。'}, 'vi': 'Xin cám ơn Cha giúp chúng con nhóm lại để học tiếng Việt.'},
+{'kr': {'de': 'Wir bitten dich, uns deinen heiligen Geist zu geben.', 'en': 'We ask you to give us your holy spirit.', 'fr': 'Nous te demandons de nous donner ton esprit saint.', 'ja': '私たちに聖なる霊をお与えくださるようお願いします。', 'ko': '저희는 아버지께서 저희에게 성령을 주시기를 청합니다.', 'pl': 'Prosimy Cię o udzielenie nam swojego świętego ducha.', 'zh': '我們求祢賜給我們聖靈。'}, 'vi': 'Chúng con cầu xin Cha ban thần khí thánh cho chúng con.'},
+{'kr': {'de': 'Wir bitten dich, unsere Lernzeit zu segnen.', 'en': 'We ask you to bless our study time.', 'fr': 'Nous te demandons de bénir notre temps d’étude.', 'ja': '私たちの学びの時間を祝福してくださるようお願いします。', 'ko': '저희는 아버지께서 저희의 공부 시간을 축복하시기를 청합니다.', 'pl': 'Prosimy Cię o błogosławieństwo dla naszego czasu nauki.', 'zh': '我們求祢祝福我們的學習時間。'}, 'vi': 'Chúng con cầu xin Cha ban phước cho buổi học của chúng con.'},
+{'kr': {'de': 'Bitte hilf uns, wenn wir auf schwierige Probleme stoßen.', 'en': 'Please help us when we face difficult problems.', 'fr': 'Aide-nous, s’il te plaît, quand nous rencontrons des problèmes difficiles.', 'ja': '困難な問題に直面するとき、私たちを助けてください。', 'ko': '아버지께서 저희가 어려운 문제를 만날 때 도와 주시옵소서.', 'pl': 'Prosimy, pomóż nam, gdy napotkamy trudne problemy.', 'zh': '求祢在我們遇到困難問題時幫助我們。'}, 'vi': 'Xin Cha giúp chúng con khi gặp vấn đề khó khăn.'},
+{'kr': {'de': 'Bitte hilf uns, dein Wort zu befolgen.', 'en': 'Please help us to obey your word.', 'fr': 'Aide-nous, s’il te plaît, à obéir à ta parole.', 'ja': 'あなたの言葉に従えるよう助けてください。', 'ko': '아버지께서 저희가 아버지의 말씀에 순종하도록 도와주시옵소서.', 'pl': 'Prosimy, pomóż nam być posłusznymi Twojemu słowu.', 'zh': '求祢幫助我們聽從祢的話語。'}, 'vi': 'Xin Cha giúp chúng con vâng lời Cha.'},
+{'kr': {'de': 'Wir beten im Namen von Jesus Christus.', 'en': 'We pray in the name of Jesus Christ.', 'fr': 'Nous prions au nom de Jésus Christ.', 'ja': 'イエス・キリストの名によって祈ります。', 'ko': '예수 그리스도 이름으로 기도 드립니다.', 'pl': 'Modlimy się w imieniu Jezusa Chrystusa.', 'zh': '奉耶穌基督的名禱告。'}, 'vi': 'Chúng con cầu nguyện nhân danh Chúa Giê-su Ki-tô.'},
+{'kr': {'de': 'Amen.', 'en': 'Amen.', 'fr': 'Amen.', 'ja': 'アーメン。', 'ko': '아멘.', 'pl': 'Amen.', 'zh': '阿們。'}, 'vi': 'A-men.'},
+           {'kr': {'de': 'Lieber Vater Jehova,',
                    'en': 'Dear Father Jehovah,',
                    'fr': 'Cher Père Jéhovah,',
                    'ja': '天の父エホバ、',
